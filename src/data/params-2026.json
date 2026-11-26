@@ -1,0 +1,576 @@
+{
+ "_lisezmoi": "Paramètres du site, lus sur la source officielle le jour de retrieved_at. Jamais en dur dans le code. 2027 : valeurs non publiées au 2026-11-26 (assegno sociale 2027, TEGM T1 2027) ; l'outil le dit.",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "dpr180_1": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art1",
+   "label": {
+    "it": "DPR 180/1950, art. 1 – Cessione della pensione e limiti",
+    "en": "Presidential Decree 180/1950, art. 1 – Pension assignment and limits"
+   }
+  },
+  "dpr180_2": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art2",
+   "label": {
+    "it": "DPR 180/1950, art. 2 – Sequestro e pignoramento di stipendi e pensioni",
+    "en": "Presidential Decree 180/1950, art. 2 – Attachment of salaries and pensions"
+   }
+  },
+  "dpr180_5": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art5",
+   "label": {
+    "it": "DPR 180/1950, art. 5 – Cessione del quinto dello stipendio",
+    "en": "Presidential Decree 180/1950, art. 5 – Assignment of one fifth of salary"
+   }
+  },
+  "dpr180_6": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art6",
+   "label": {
+    "it": "DPR 180/1950, art. 6 – Durata della cessione (5 o 10 anni)",
+    "en": "Presidential Decree 180/1950, art. 6 – Length of the assignment (5 or 10 years)"
+   }
+  },
+  "dpr180_39": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art39",
+   "label": {
+    "it": "DPR 180/1950, art. 39 – Rinnovo della cessione",
+    "en": "Presidential Decree 180/1950, art. 39 – Renewing an assignment"
+   }
+  },
+  "dpr180_52": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art52",
+   "label": {
+    "it": "DPR 180/1950, art. 52 – Dipendenti privati e a tempo determinato",
+    "en": "Presidential Decree 180/1950, art. 52 – Private-sector and fixed-term employees"
+   }
+  },
+  "dpr180_54": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art54",
+   "label": {
+    "it": "DPR 180/1950, art. 54 – Garanzia assicurativa",
+    "en": "Presidential Decree 180/1950, art. 54 – Insurance cover"
+   }
+  },
+  "dpr180_66": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art66",
+   "label": {
+    "it": "DPR 180/1950, art. 66 – Delegazione di pagamento",
+    "en": "Presidential Decree 180/1950, art. 66 – Payment delegation"
+   }
+  },
+  "dpr180_68": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art68",
+   "label": {
+    "it": "DPR 180/1950, art. 68 – Concorso di cessione e pignoramento",
+    "en": "Presidential Decree 180/1950, art. 68 – Assignment and garnishment together"
+   }
+  },
+  "dpr180_70": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1950-01-05;180~art70",
+   "label": {
+    "it": "DPR 180/1950, art. 70 – Limite complessivo della metà",
+    "en": "Presidential Decree 180/1950, art. 70 – Overall one-half limit"
+   }
+  },
+  "cpc545": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443~art545",
+   "label": {
+    "it": "Codice di procedura civile, art. 545 – Crediti impignorabili",
+    "en": "Code of Civil Procedure, art. 545 – Exempt income"
+   }
+  },
+  "cc1269": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1269",
+   "label": {
+    "it": "Codice civile, art. 1269 – Delegazione di pagamento",
+    "en": "Civil Code, art. 1269 – Payment delegation"
+   }
+  },
+  "cc1815": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1815",
+   "label": {
+    "it": "Codice civile, art. 1815 – Interessi usurari",
+    "en": "Civil Code, art. 1815 – Usurious interest"
+   }
+  },
+  "l108_2": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-03-07;108~art2",
+   "label": {
+    "it": "Legge 108/1996, art. 2 – Tasso effettivo globale medio e soglia",
+    "en": "Law 108/1996, art. 2 – Average effective rate and usury cap"
+   }
+  },
+  "l108_17": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-03-07;108~art17",
+   "label": {
+    "it": "Legge 108/1996, art. 17 – Riabilitazione del debitore protestato",
+    "en": "Law 108/1996, art. 17 – Rehabilitation after a protest"
+   }
+  },
+  "l77_4": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1955-02-12;77~art4",
+   "label": {
+    "it": "Legge 77/1955, art. 4 – Cancellazione del protesto pagato entro 12 mesi",
+    "en": "Law 77/1955, art. 4 – Removal of a protest paid within 12 months"
+   }
+  },
+  "dl381_3bis": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1995-09-18;381~art3-bis",
+   "label": {
+    "it": "DL 381/1995, art. 3-bis – Registro informatico dei protesti",
+    "en": "Decree-Law 381/1995, art. 3-bis – Electronic register of protests"
+   }
+  },
+  "tub120q": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art120-quater",
+   "label": {
+    "it": "Testo unico bancario, art. 120-quater – Surrogazione nei contratti di finanziamento",
+    "en": "Consolidated Banking Act, art. 120-quater – Loan portability"
+   }
+  },
+  "tub125s": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art125-sexies",
+   "label": {
+    "it": "Testo unico bancario, art. 125-sexies – Rimborso anticipato",
+    "en": "Consolidated Banking Act, art. 125-sexies – Early repayment"
+   }
+  },
+  "ccii67": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art67",
+   "label": {
+    "it": "Codice della crisi, art. 67 – Ristrutturazione dei debiti del consumatore",
+    "en": "Business Crisis Code, art. 67 – Consumer debt restructuring"
+   }
+  },
+  "ccii69": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art69",
+   "label": {
+    "it": "Codice della crisi, art. 69 – Condizioni soggettive ostative",
+    "en": "Business Crisis Code, art. 69 – Grounds for refusal"
+   }
+  },
+  "ccii268": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art268",
+   "label": {
+    "it": "Codice della crisi, art. 268 – Liquidazione controllata",
+    "en": "Business Crisis Code, art. 268 – Supervised liquidation"
+   }
+  },
+  "ccii282": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art282",
+   "label": {
+    "it": "Codice della crisi, art. 282 – Esdebitazione di diritto",
+    "en": "Business Crisis Code, art. 282 – Automatic discharge"
+   }
+  },
+  "ccii283": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art283",
+   "label": {
+    "it": "Codice della crisi, art. 283 – Esdebitazione del sovraindebitato incapiente",
+    "en": "Business Crisis Code, art. 283 – Discharge of a debtor with no assets"
+   }
+  },
+  "dpcm159": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.consiglio.ministri:decreto:2013-12-05;159",
+   "label": {
+    "it": "DPCM 159/2013 (ISEE), allegato 1 – Scala di equivalenza",
+    "en": "Prime Ministerial Decree 159/2013 (ISEE), annex 1 – Equivalence scale"
+   }
+  },
+  "mef2026q1": {
+   "url": "https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/prevenzione_reati_finanziari/antiusura/Decreto-tassi-usura-gennaio-marzo-2026.pdf",
+   "label": {
+    "it": "MEF, decreto tassi usura 1 gennaio – 31 marzo 2026",
+    "en": "Treasury, usury rate decree 1 January – 31 March 2026"
+   }
+  },
+  "mef2026q2": {
+   "url": "https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/prevenzione_reati_finanziari/antiusura/decreto-tassi-aprile-giugno-2026-completo.pdf",
+   "label": {
+    "it": "MEF, decreto tassi usura 1 aprile – 30 giugno 2026",
+    "en": "Treasury, usury rate decree 1 April – 30 June 2026"
+   }
+  },
+  "mef2026q3": {
+   "url": "https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/prevenzione_reati_finanziari/antiusura/Decreto-tassi-usura-luglio-settembre-2026.pdf",
+   "label": {
+    "it": "MEF, decreto tassi usura 1 luglio – 30 settembre 2026",
+    "en": "Treasury, usury rate decree 1 July – 30 September 2026"
+   }
+  },
+  "mef2026q4": {
+   "url": "https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/prevenzione_reati_finanziari/antiusura/decreto-tassi-usura-ottobre-dicembre-2026.pdf",
+   "label": {
+    "it": "MEF, decreto tassi usura 1 ottobre – 31 dicembre 2026",
+    "en": "Treasury, usury rate decree 1 October – 31 December 2026"
+   }
+  },
+  "inpsAssegno": {
+   "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-sociale-50184.assegno-sociale.html",
+   "label": {
+    "it": "INPS – Assegno sociale (importi 2026)",
+    "en": "INPS – Social allowance (2026 amounts)"
+   }
+  },
+  "inpsPiccolo": {
+   "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50069.piccolo-prestito-iscritti-gestione-unitaria-prestazioni-creditizie-sociali-gestione-speciale-previdenza-personale-poste-italiane-spa-fondo-credito-ex-ipost.html",
+   "label": {
+    "it": "INPS – Piccolo prestito (Gestione unitaria)",
+    "en": "INPS – Small loan (Gestione unitaria)"
+   },
+   "published": "2026-10-22"
+  },
+  "inpsPluriennale": {
+   "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50066.Prestito-pluriennale-diretto-iscritti-Gestione-Unitaria-prestazioni-creditizie-sociali-iscritti-Gestione-speciale-Previdenza-personale-Poste-Italiane-SpA-Fondo-Credito-ex-IPOST.html",
+   "label": {
+    "it": "INPS – Prestito pluriennale diretto",
+    "en": "INPS – Multi-year direct loan"
+   },
+   "published": "2026-09-30"
+  },
+  "inpsCessione": {
+   "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.la-cessione-del-quinto-della-pensione-52274.la-cessione-del-quinto-della-pensione.html",
+   "label": {
+    "it": "INPS – La cessione del quinto della pensione",
+    "en": "INPS – Assignment of one fifth of a pension"
+   },
+   "published": "2026-07-22"
+  },
+  "inpsTan": {
+   "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/634KEY-tabella_tassi_tan_in_vigore_dal_1_maggio_2020.pdf",
+   "label": {
+    "it": "INPS – Tabella tassi TAN in vigore dal 1° maggio 2020",
+    "en": "INPS – Nominal rate table in force since 1 May 2020"
+   },
+   "published": "2020-05-01"
+  },
+  "inpsTaeg": {
+   "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/627KEY-tabella_tassi_taeg_prestiti_in_vigore_dal_1_maggio_2020.pdf",
+   "label": {
+    "it": "INPS – Tabella TAEG dei prestiti in vigore dal 1° maggio 2020",
+    "en": "INPS – Loan APR table in force since 1 May 2020"
+   },
+   "published": "2020-05-01"
+  },
+  "sicCodice": {
+   "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9141941",
+   "label": {
+    "it": "Garante privacy – Codice di condotta per i sistemi di informazioni creditizie (SIC)",
+    "en": "Data Protection Authority – Code of conduct for credit reference systems (SIC)"
+   }
+  }
+ },
+ "exemple": {
+  "_regle": "Un seul personnage (MASTERFACTORY §9.3) : Marco.",
+  "description": {
+   "it": "Esempio: Marco, 52 anni, dipendente statale a tempo indeterminato, 1.900 € netti al mese, famiglia di 3 persone",
+   "en": "Example: Marco, 52, permanent civil servant, €1,900 net a month, household of 3"
+  },
+  "valeurs": {
+   "netto": 1900,
+   "eta": 52,
+   "componenti": 3,
+   "durata": 120,
+   "rata_cessione": 350,
+   "inizio_cessione": "2022-03-01",
+   "pensione": 1500,
+   "mutuo_residuo": 110000,
+   "mutuo_anni": 18,
+   "mutuo_tasso": 4.2,
+   "importo": 25000
+  }
+ },
+ "quinto": {
+  "_note": "DPR 180/1950 art. 1, 5, 6, 39, 52, 68, 70 ; c.p.c. art. 545.",
+  "frazione": 0.2,
+  "durata_max_mesi": 120,
+  "durate_statali": [
+   60,
+   120
+  ],
+  "rinnovo_anni": {
+   "60": 2,
+   "120": 4
+  },
+  "rinnovo_dopo_estinzione_anni": 1,
+  "pign_prima_tetto": 0.4,
+  "pign_dopo_tetto": 0.5,
+  "tetto_complessivo": 0.5
+ },
+ "pignoramento": {
+  "_note": "c.p.c. art. 545 c. 4, 5, 7, 8.",
+  "quota_stipendio": 0.2,
+  "tetto_cumulo": 0.5,
+  "pensione_minimo_assoluto": 1000,
+  "pensione_multiplo_assegno": 2,
+  "conto_multiplo_assegno": 3
+ },
+ "assegno_sociale": {
+  "_note": "INPS, importo mensile 2026 × 13 mensilità. 2027 non pubblicato.",
+  "mensile": {
+   "2026": 546.24
+  },
+  "annuo": {
+   "2026": 7101.12
+  },
+  "mensilita": 13
+ },
+ "usura": {
+  "_note": "L. 108/1996 art. 2 c. 4 : soglia = TEGM × 1,25 + 4 punti, differenza soglia − TEGM ≤ 8 punti. TEGM dai decreti MEF 2026 (Allegato A). Mora : maggiorazione media rilevata 1,9 punti (mutui) e 3,1 (altri), indicata nei decreti.",
+  "moltiplicatore": 1.25,
+  "punti": 4,
+  "scarto_max": 8,
+  "mora_mutui": 1.9,
+  "mora_altri": 3.1,
+  "trimestri": [
+   {
+    "id": "2026Q1",
+    "dal": "2026-01-01",
+    "al": "2026-03-31",
+    "src": "mef2026q1"
+   },
+   {
+    "id": "2026Q2",
+    "dal": "2026-04-01",
+    "al": "2026-06-30",
+    "src": "mef2026q2"
+   },
+   {
+    "id": "2026Q3",
+    "dal": "2026-07-01",
+    "al": "2026-09-30",
+    "src": "mef2026q3"
+   },
+   {
+    "id": "2026Q4",
+    "dal": "2026-10-01",
+    "al": "2026-12-31",
+    "src": "mef2026q4"
+   }
+  ],
+  "categorie": {
+   "cessione_15": {
+    "it": "Cessione del quinto fino a 15.000 €",
+    "en": "Salary/pension assignment up to €15,000",
+    "tegm": [
+     13.73,
+     13.85,
+     13.87,
+     14.23
+    ]
+   },
+   "cessione_oltre": {
+    "it": "Cessione del quinto oltre 15.000 €",
+    "en": "Salary/pension assignment above €15,000",
+    "tegm": [
+     9.46,
+     9.44,
+     9.57,
+     9.88
+    ]
+   },
+   "personale": {
+    "it": "Prestito personale",
+    "en": "Personal loan",
+    "tegm": [
+     11.46,
+     11.32,
+     11.68,
+     12.08
+    ]
+   },
+   "finalizzato": {
+    "it": "Credito finalizzato",
+    "en": "Point-of-sale credit",
+    "tegm": [
+     11.03,
+     10.88,
+     10.97,
+     11.3
+    ]
+   },
+   "mutuo_fisso": {
+    "it": "Mutuo a tasso fisso",
+    "en": "Fixed-rate mortgage",
+    "tegm": [
+     3.96,
+     4.05,
+     4.21,
+     4.52
+    ]
+   },
+   "mutuo_variabile": {
+    "it": "Mutuo a tasso variabile",
+    "en": "Variable-rate mortgage",
+    "tegm": [
+     4.13,
+     4.08,
+     4.07,
+     4.34
+    ]
+   },
+   "revolving": {
+    "it": "Carta revolving",
+    "en": "Revolving credit card",
+    "tegm": [
+     15.77,
+     16.07,
+     16.21,
+     16.5
+    ]
+   },
+   "altri": {
+    "it": "Altri finanziamenti",
+    "en": "Other loans",
+    "tegm": [
+     14.54,
+     14.23,
+     14.48,
+     14.41
+    ]
+   }
+  },
+  "limite_cessione": 15000
+ },
+ "rimborso": {
+  "_note": "TUB art. 125-sexies.",
+  "indennizzo_oltre_anno": 0.01,
+  "indennizzo_entro_anno": 0.005,
+  "esente_fino": 10000
+ },
+ "surroga": {
+  "_note": "TUB art. 120-quater : nessun costo, 30 giorni lavorativi, indennizzo 1 % del finanziamento per mese di ritardo.",
+  "giorni_lavorativi": 30,
+  "penale_mese": 0.01
+ },
+ "inps": {
+  "_note": "Schede INPS (piccolo prestito 22-10-2026, pluriennale 30-9-2026) ; TAN e TAEG dalle tabelle INPS in vigore dal 1-5-2020.",
+  "tan_piccolo": 4.25,
+  "tan_pluriennale": 3.5,
+  "spese_amministrazione": 0.005,
+  "mensilita": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "durate_piccolo": [
+   12,
+   24,
+   36,
+   48
+  ],
+  "durate_pluriennale": [
+   60,
+   120
+  ],
+  "rinnovo_rate_per_anno": 5,
+  "rinnovo_pluriennale_anni": {
+   "60": 2,
+   "120": 4
+  },
+  "taeg": {
+   "_note": "TAEG per età alla scadenza (fasce 66-70, 71-75, 76-80, 81-85, 86-90 dopo la prima).",
+   "fasce": [
+    65,
+    70,
+    75,
+    80,
+    85,
+    90
+   ],
+   "12": [
+    6.91,
+    7.56,
+    8.26,
+    9.48,
+    12.02,
+    16.49
+   ],
+   "24": [
+    5.84,
+    6.55,
+    7.33,
+    8.83,
+    11.08,
+    16.0
+   ],
+   "36": [
+    5.45,
+    6.11,
+    6.84,
+    8.25,
+    10.27,
+    15.15
+   ],
+   "48": [
+    5.32,
+    6.03,
+    6.74,
+    7.91,
+    9.74,
+    14.54
+   ],
+   "60": [
+    4.35,
+    4.94,
+    5.6,
+    6.74,
+    8.44,
+    13.02
+   ],
+   "120": [
+    4.14,
+    4.52,
+    4.88,
+    5.69,
+    6.8,
+    9.7
+   ]
+  },
+  "eta_min": {
+   "12": 20,
+   "24": 21,
+   "36": 22,
+   "48": 23,
+   "60": 27,
+   "120": 32
+  }
+ },
+ "esdebitazione": {
+  "_note": "CCII art. 283 c. 2 : soglia = assegno sociale annuo × 1,5 × scala ISEE (DPCM 159/2013 all. 1).",
+  "moltiplicatore": 1.5,
+  "scala": [
+   1,
+   1.57,
+   2.04,
+   2.46,
+   2.85
+  ],
+  "scala_extra": 0.35,
+  "sopravvenienze_anni": 3,
+  "ostativo_anni": 5
+ },
+ "crif": {
+  "_note": "Codice di condotta SIC, art. 4 e all. 2.",
+  "preavviso_giorni": 15,
+  "ritardo_breve_mesi": 12,
+  "ritardo_lungo_mesi": 24,
+  "soglia_rate": 2,
+  "insoluto_mesi": 36,
+  "insoluto_max_mesi": 60,
+  "richiesta_giorni": 180,
+  "richiesta_rifiutata_giorni": 90
+ },
+ "protesto": {
+  "_note": "L. 77/1955 art. 4 ; L. 108/1996 art. 17 ; DL 381/1995 art. 3-bis.",
+  "cancellazione_mesi": 12,
+  "decisione_giorni": 20,
+  "riabilitazione_anni": 1,
+  "registro_anni": 5,
+  "giudice_pace_dal": "2027-10-31"
+ }
+}

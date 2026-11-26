@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const d = (iso: string) => displayDate(iso, 'en-GB');
+---
+<PageLayout title="Who publishes Calcolo Quinto: the team and why it is free" description="Who publishes Calcolo Quinto, why it works out salary assignment, INPS loans and debt rules without selling loans, where rules come from, how to report errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Who publishes {SITE_NAMES[lang]}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>{SITE_NAMES[lang]} is published by {AUTHOR_NAME}. It answers the questions people ask before signing a loan in Italy, or when debts weigh too much: how much of my pay or pension can be assigned, what it really costs, when I can renew, whether an offer is above the usury cap, when a credit record disappears, and which procedure exists if I can no longer pay.</p>
+    <h2>Why this site</h2>
+    <p>Searching for “cessione del quinto” mostly brings up forms that want your phone number before showing a figure. Here the result comes at once, with no contact details, and every calculation names the rule it applies: Presidential Decree 180 of 1950, the Code of Civil Procedure, the usury law, the Consolidated Banking Act and the Business Crisis Code.</p>
+    <h2>Where the rules come from</h2>
+    <p>From the texts in force on Normattiva, the Treasury’s quarterly usury rate decrees, INPS pages and tables, and the credit reference code of conduct approved by the Data Protection Authority. Last reread: {d(P.retrieved_at)}. Everything is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>We are not a bank, lender, credit broker or agent, nor a law firm or a crisis settlement body (OCC). We offer and recommend no loan, collect no applications and take no commission. For your own case, the contract, the SECCI form and the decisions of INPS or the court are what count.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. Calculations run in your browser: the pay, instalments and dates you enter are neither sent nor stored. If there is ever advertising, it will never sit above a tool and will never sell loans.</p>
+    <h2>Why in English too</h2><p>Every page exists in English as well, for people who live or work in Italy and meet terms such as cessione del quinto, TAEG, tasso soglia or a CRIF record for the first time.</p>
+    <h2>Write to us</h2><p>A rate that does not add up, a new decree, a rule that changed: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-600">Texts reread on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+</PageLayout>

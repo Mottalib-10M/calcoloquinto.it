@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'it';
+---
+<PageLayout title={`Politica editoriale – ${SITE_NAMES[lang]}`} description="Da dove vengono tassi, soglie e regole sulla cessione del quinto e i debiti, chi ne risponde, quando sono riletti e cosa succede se segnali un errore." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politica editoriale' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Politica editoriale e delle correzioni</h1>
+    <p>Un tasso sbagliato fa firmare un prestito troppo caro; una data sbagliata fa perdere un rinnovo o una cancellazione. Ecco da dove vengono le nostre informazioni e cosa facciamo quando una è sbagliata.</p>
+    <h2>Responsabilità</h2><p>{AUTHOR_NAME} risponde di ogni tasso, soglia, regola e calcolo degli strumenti. Un dato che non corrisponde alla sua fonte si segnala a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Solo fonti primarie</h2>
+    <ul>
+      <li><strong>i testi vigenti su Normattiva</strong>: DPR 180 del 1950, codice civile e di procedura civile, legge 108 del 1996, Testo unico bancario, Codice della crisi d’impresa e dell’insolvenza;</li>
+      <li><strong>i decreti trimestrali del Ministero dell’economia</strong> sui tassi effettivi globali medi, per le soglie di usura;</li>
+      <li><strong>le schede e le tabelle dell’INPS</strong> per i prestiti agli iscritti e la cessione della pensione, e l’importo dell’assegno sociale;</li>
+      <li><strong>il codice di condotta dei sistemi di informazioni creditizie</strong> approvato dal Garante per la protezione dei dati personali.</li>
+    </ul>
+    <p>Nessuna regola viene da forum, blog, articoli di stampa o siti di finanziarie. Quando un valore non è ancora pubblicato, come i tassi del prossimo trimestre, lo scriviamo invece di stimarlo.</p>
+    <h2>Stime dichiarate come stime</h2><p>Il debito residuo, il capitale ottenibile e la liquidità di un rinnovo sono stime: la banca applica il suo piano di ammortamento e le sue spese. Lo scriviamo accanto a ogni risultato, con ciò che il calcolo esclude.</p>
+    <h2>Controlli prima della pubblicazione</h2><p>Le soglie di usura calcolate dalla formula di legge devono coincidere con quelle pubblicate nei decreti; il TAEG ricavato dai flussi deve ritrovare il tasso di partenza; le soglie dell’esdebitazione devono corrispondere all’assegno sociale dell’anno. Sono test automatici: un aggiornamento che li fa fallire viene bloccato.</p>
+    <h2>Aggiornamenti</h2><p>Ogni trimestre, all’uscita del decreto sui tassi, si aggiornano le soglie; a ogni nuovo anno si aggiorna l’assegno sociale; a ogni legge che cambia una regola si correggono parametri e testi. La data dell’ultima rilettura è scritta in ogni pagina.</p>
+    <h2>Gestione degli errori</h2>
+    <ol><li>Verifica sul testo ufficiale.</li><li>Parametri o codice corretti, un test aggiunto.</li><li>Nuova data sulle pagine interessate.</li></ol>
+    <h2>Indipendenza</h2><p>Nessun legame commerciale con banche, finanziarie, mediatori creditizi, agenti, assicurazioni, avvocati o società di recupero crediti. Nessun link sponsorizzato nei testi e nessuna raccolta di contatti. Un eventuale rapporto commerciale verrebbe dichiarato chiaramente.</p>
+    <p>Vedi anche il <a href={route('method', lang)}>metodo</a>. Versione: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

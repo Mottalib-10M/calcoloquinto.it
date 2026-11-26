@@ -1,0 +1,30 @@
+---
+/** Metodo e fonti (page de confiance, RECETTE §8.2) : comment chaque outil calcule, sources lues, limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import { PAGES } from '../lib/guides';
+import { displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const it = lang === 'it';
+import { METODO } from '../content/_metodo';
+const title = it ? 'Cessione del quinto e debiti: metodo di calcolo e fonti' : 'Salary assignment and debt calculators: method and sources';
+const description = it ? 'Come calcoliamo rata cedibile, TAEG, tasso soglia, prestiti INPS, pignoramento ed esdebitazione: norme su Normattiva, decreti MEF e schede INPS, con i limiti.' : 'How we compute the assignable instalment, APR, usury cap, INPS loans, garnishment and debt discharge: statutes on Normattiva, Treasury decrees and INPS pages.';
+const h1 = it ? 'Metodo e fonti' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources).sort((a, b) => a.label[lang].localeCompare(b.label[lang], lang));
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    {it ? (<Fragment set:html={METODO.it} />) : (<Fragment set:html={METODO.en} />)}
+    <h2>{it ? 'Gli strumenti' : 'The tools'}</h2>
+    <ul>{PAGES.map((p) => <li><a href={route(p.id, lang)}>{p[lang].nav}</a>: {p[lang].card}</li>)}</ul>
+    <h2>{it ? 'Tutte le fonti' : 'All sources'}</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label[lang]}</a></li>)}</ul>
+    <p>{it ? 'Hai trovato un errore? Scrivi a' : 'Found a mistake? Write to'} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+</PageLayout>

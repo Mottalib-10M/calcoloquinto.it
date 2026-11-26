@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Calcolo Quinto: report a wrong rate or rule, a new usury rate decree or a question about the method, or ask how to embed the calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no phone line and we call nobody back: this site sells nothing.</p>
+    <h2>Reporting a mistake</h2>
+    <p>For a rate, a date or a rule, attach the decree, the INPS page or the legal text that contradicts the site, or paste the tool’s share link: it holds your choices and nothing else. Never send us contracts, payslips, credit reports or your tax code: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We cannot see your contract, your INPS position or your credit records, and cannot contact banks or lenders for you. We offer no loans and will not put you in touch with anyone who does. We give no advice on individual cases: to challenge a lender you can turn to the Banking and Financial Ombudsman (ABF), a consumer association or a lawyer; for over-indebtedness, to a crisis settlement body (OCC).</p>
+    <h2>Embedding the tool</h2>
+    <p>Unions, consumer associations, local media: the salary assignment calculator can be embedded free as an iframe. The code is on the <a href={route('widget', lang)}>Embed the tool</a> page.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Page reviewed on {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,22 @@
+---
+/** Pagina da incorporare (iframe) : il calcolo della cessione del quinto senza navigazione. noindex, fuori dalla sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL, SITE_NAMES } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calcolo della cessione del quinto – widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/it/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="quinto" lang="it" idPrefix="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/it/`} target="_blank" rel="noopener" class="underline">{SITE_NAMES['it']}</a> · valori verificati il {displayDate(P.retrieved_at, 'it-IT')}</p>
+  </body>
+</html>

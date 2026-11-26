@@ -1,0 +1,20 @@
+{
+ "accent": "#A3172B",
+ "symbol": "CQ",
+ "variants": [
+  {
+   "file": "og-it.png",
+   "title": "Cessione del quinto 2026\nrata, costo e soglia di usura",
+   "subtitle": "Stipendio · Pensione · Prestiti INPS · Debiti",
+   "badge": "DPR 180/1950 e decreti MEF del trimestre",
+   "brand": "Calcolo Quinto"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Salary assignment loans in Italy\ninstalment, cost, usury cap",
+   "subtitle": "Salary · Pension · INPS loans · Debts",
+   "badge": "DPR 180/1950 and Treasury decrees",
+   "brand": "Calcolo Quinto"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'it';
+const d = (iso: string) => displayDate(iso, 'it-IT');
+---
+<PageLayout title="Chi siamo: chi pubblica Calcolo Quinto e perché lo fa gratis" description="Chi pubblica Calcolo Quinto, perché calcola cessione del quinto, prestiti INPS e debiti senza vendere nulla, da dove vengono le regole, come segnalare errori." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Chi siamo', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Chi siamo' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Chi pubblica {SITE_NAMES[lang]}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>{SITE_NAMES[lang]} è pubblicato da {AUTHOR_NAME}. Risponde alle domande che si fanno prima di firmare un prestito o quando i debiti pesano: quanto posso cedere dello stipendio o della pensione, quanto mi costa davvero, quando posso rinnovare, se un’offerta supera il tasso di usura, quando sparisce una segnalazione, quale procedura esiste se non riesco più a pagare.</p>
+    <h2>Perché questo sito</h2>
+    <p>Chi cerca «cessione del quinto» trova soprattutto moduli che chiedono il numero di telefono prima di mostrare un numero. Qui il risultato arriva subito, senza contatti, e ogni calcolo dice su quale norma si basa: il DPR 180 del 1950, il codice di procedura civile, la legge sull’usura, il Testo unico bancario, il Codice della crisi.</p>
+    <h2>Da dove vengono le regole</h2>
+    <p>Dai testi vigenti su Normattiva, dai decreti trimestrali del Ministero dell’economia sui tassi di usura, dalle schede e dalle tabelle dell’INPS e dal codice di condotta dei sistemi di informazioni creditizie approvato dal Garante. Ultima rilettura: {d(P.retrieved_at)}. Tutto è spiegato nel <a href={route('method', lang)}>metodo</a>.</p>
+    <h2>Cosa non siamo</h2>
+    <p>Non siamo una banca, una finanziaria, un mediatore o un agente in attività finanziaria, né uno studio legale o un organismo di composizione della crisi. Non proponiamo né consigliamo prestiti, non raccogliamo richieste, non riceviamo provvigioni. Per il tuo caso fanno fede il contratto, il SECCI e le decisioni dell’INPS o del giudice.</p>
+    <h2>Finanziamento e dati</h2><p>Il sito è gratuito e senza registrazione. I calcoli si fanno nel tuo browser: stipendi, rate e date che inserisci non vengono inviati né salvati. Se un giorno ci sarà pubblicità, non starà mai sopra uno strumento e non venderà prestiti.</p>
+    <h2>Perché anche in inglese</h2><p>Ogni pagina esiste anche in inglese, per chi lavora o vive in Italia e incontra per la prima volta parole come cessione del quinto, TAEG, tasso soglia o segnalazione CRIF.</p>
+    <h2>Scrivici</h2><p>Un tasso che non torna, un decreto nuovo, una regola cambiata: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vedi anche la <a href={route('editorial', lang)}>politica editoriale</a> e le <a href={route('terms', lang)}>note legali</a>.</p>
+    <p class="text-sm text-navy-600">Testi riletti il <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the rates, caps and rules on salary assignment and debt come from, who answers for them, when they are reread and what happens when you report errors." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial and corrections policy</h1>
+    <p>A wrong rate gets a loan signed that costs too much; a wrong date makes you miss a renewal or a removal. Here is where our information comes from and what we do when a piece of it is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every rate, cap, rule and calculation in the tools. Anything that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Primary sources only</h2>
+    <ul>
+      <li><strong>texts in force on Normattiva</strong>: Presidential Decree 180 of 1950, the Civil Code and Code of Civil Procedure, Law 108 of 1996, the Consolidated Banking Act and the Business Crisis Code;</li>
+      <li><strong>the Treasury’s quarterly decrees</strong> on average effective rates, for the usury caps;</li>
+      <li><strong>INPS pages and tables</strong> on loans to members and pension assignment, and the social allowance amount;</li>
+      <li><strong>the credit reference code of conduct</strong> approved by the Italian Data Protection Authority.</li>
+    </ul>
+    <p>No rule comes from forums, blogs, press articles or lenders’ websites. When a figure has not been published yet, such as next quarter’s rates, we say so instead of guessing it.</p>
+    <h2>Estimates stated as estimates</h2><p>The remaining debt, the amount you can borrow and the cash from a renewal are estimates: the lender applies its own amortisation schedule and charges. We say so next to each result, with what the calculation leaves out.</p>
+    <h2>Checks before publication</h2><p>Usury caps computed with the statutory formula must match those published in the decrees; the APR worked out from cash flows must give back the starting rate; the discharge thresholds must match the year’s social allowance. These are automated tests: an update that breaks them is blocked.</p>
+    <h2>Updates</h2><p>Each quarter, when the rate decree is published, the caps are updated; each new year the social allowance is updated; whenever a law changes a rule, parameters and texts are corrected. The date of the last reread is shown on every page.</p>
+    <h2>Handling mistakes</h2>
+    <ol><li>Check against the official text.</li><li>Parameters or code corrected, a test added.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with banks, lenders, credit brokers, agents, insurers, lawyers or debt collectors. No sponsored links in the texts and no lead collection. Any commercial relationship would be clearly declared.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

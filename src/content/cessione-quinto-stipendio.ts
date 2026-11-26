@@ -1,0 +1,60 @@
+/** Cessione del quinto dello stipendio e pignoramento sulla stessa busta paga (DPR 180/1950 artt. 5, 52, 54, 68 ; c.p.c. art. 545). */
+import { defineGuide, type Helpers } from '../lib/guide-types';
+const N = (H: Helpers) => H.P.exemple.valeurs.netto;
+const PG = (H: Helpers) => N(H) * 0.25;
+const due = (H: Helpers) => N(H) * H.P.quinto.pign_prima_tetto;
+const tab = (H: Helpers, it: boolean) => H.table(
+  [it ? 'Pignoramento già trattenuto' : 'Garnishment already deducted', it ? 'Rata di cessione possibile' : 'Assignment instalment possible', it ? 'Ti resta in busta paga' : 'Left in your pay'],
+  [0, 0.1, 0.25, 0.3, 0.4].map((f) => { const p = N(H) * f, c = H.M.cedibileConPignoramento(N(H), p); return [H.eur(p), H.eur(c, 2), H.eur(N(H) - p - c, 2)]; }),
+  it ? `Stipendio netto di Marco: ${H.eur(N(H))}; tetto dei due quinti: ${H.eur(due(H))}` : `Marco’s net pay: ${H.eur(N(H))}; two-fifths cap: ${H.eur(due(H))}`, ['l', 'r', 'r']);
+export default defineGuide({
+  id: 'cessione-quinto-stipendio', group: 'quinto', order: 1, tool: 'mini', mini: 'stipendio',
+  related: ['delega-di-pagamento', 'rinnovo-cessione-quinto', 'simulazione-cessione-quinto', 'cessione-quinto-dipendenti-pubblici'],
+  sources: ['dpr180_5', 'dpr180_52', 'dpr180_54', 'dpr180_68', 'cpc545'],
+  it: {
+    slug: 'cessione-quinto-stipendio', nav: 'Stipendio e pignoramento', card: 'Quanta rata puoi cedere se sulla busta paga c’è già un pignoramento.',
+    title: 'Cessione del quinto dello stipendio 2026: e pignoramento',
+    description: 'Cessione del quinto dello stipendio con un pignoramento in corso: calcola la rata che puoi ancora cedere, il tetto dei due quinti e quanto ti resta ogni mese.',
+    h1: 'Cessione del quinto dello stipendio con un pignoramento in corso',
+    intro: 'La cessione del quinto dello stipendio e il pignoramento possono colpire la stessa busta paga. La legge li tiene insieme con un tetto comune: qui vedi quanta rata puoi ancora cedere e quanto potrebbe prendere un creditore dopo.',
+    resume: (H) => `Quando sulla busta paga c’è già un pignoramento, la cessione del quinto dello stipendio resta possibile, ma si restringe. L’articolo 68 del DPR 180 del 1950 stabilisce che, se il pignoramento è arrivato prima, la cessione può arrivare al massimo a due quinti dello stipendio netto meno la quota già pignorata, e comunque non oltre un quinto. Prendiamo Marco: guadagna ${H.eur(N(H))} netti, il suo quinto vale ${H.eur(H.M.quinto(N(H)))} e il tetto dei due quinti ${H.eur(due(H))}. Con un pignoramento di ${H.eur(PG(H))} al mese potrebbe cedere una rata di ${H.eur(H.M.cedibileConPignoramento(N(H), PG(H)), 2)}. Se invece la cessione c’è già e il pignoramento arriva dopo, il creditore può trattenere fino a metà dello stipendio meno la rata ceduta, mai più di un quinto. Il calcolatore applica le due regole al tuo netto in busta paga, senza tredicesima, e mostra quanto ti resta ogni mese. I debiti per alimenti seguono regole diverse e qui non sono calcolati.`,
+    faqs: (H) => [
+      { q: 'Con un pignoramento sullo stipendio posso avere due cessioni insieme?', a: 'No. Sullo stesso stipendio corre una sola cessione alla volta. L’unica strada per ottenere nuova liquidità è il rinnovo: un nuovo contratto che serve prima di tutto a estinguere quello in corso. Il pignoramento resta dov’è e continua a ridurre lo spazio disponibile, perché il tetto dei due quinti vale anche per il contratto nuovo.' },
+      { q: 'Se il pignoramento arriva dopo la cessione, quanto perde Marco?', a: `Il creditore può prendere al massimo metà dello stipendio meno la rata ceduta, e mai più di un quinto. Con ${H.eur(N(H))} netti e una rata di ${H.eur(H.P.exemple.valeurs.rata_cessione)}, il pignoramento possibile è ${H.eur(H.M.pignorabileDopoCessione(N(H), H.P.exemple.valeurs.rata_cessione), 2)}: il quinto pieno, perché la metà lascia ancora margine. A Marco resterebbero ${H.eur(N(H) - H.P.exemple.valeurs.rata_cessione - H.M.pignorabileDopoCessione(N(H), H.P.exemple.valeurs.rata_cessione), 2)}.` },
+      { q: 'Un dipendente a tempo determinato può cedere il quinto dello stipendio?', a: 'Sì, la legge estende la cessione anche ai dipendenti privati, compresi quelli a termine. C’è però un limite di durata: il piano di rimborso non può andare oltre la scadenza del contratto di lavoro. Con un contratto breve le rate sono poche e la somma ottenibile si riduce di conseguenza, anche se il quinto resta lo stesso.' },
+      { q: 'Perché la cessione dello stipendio richiede un’assicurazione?', a: 'La legge vuole che il prestito sia garantito da una polizza contro il rischio di morte e, per chi lavora, contro la perdita dell’impiego. Se il rapporto di lavoro finisce o il debitore muore, è l’assicurazione a coprire il debito residuo verso chi ha prestato. Il premio, quando lo paghi tu, entra nel TAEG del contratto.' },
+      { q: 'Il tetto dei due quinti si calcola sul lordo o sul netto?', a: 'Sul netto: lo stipendio dopo le ritenute fiscali e previdenziali, cioè la cifra che leggi in busta paga. Il calcolatore lavora sul netto mensile senza tredicesima. Se il tuo netto varia molto da un mese all’altro, usa una media prudente: il datore di lavoro farà i conti sulla busta paga reale.' },
+    ],
+    body: (H) => `
+<h2>Cessione del quinto dello stipendio e pignoramento: chi arriva prima</h2>
+<p>Tutto dipende dall’ordine. Per ${H.src('dpr180_68')}, con un pignoramento già in corso la cessione può occupare solo lo spazio fino a due quinti del netto, tolta la quota pignorata, e mai più di un quinto. Finché il pignoramento resta sotto un quinto, la rata di cessione non cambia; oltre, scende euro per euro. Con un pignoramento di due quinti non resta nulla da cedere. La tabella usa lo stipendio di Marco.</p>
+${tab(H, true)}
+<h2>Il creditore che arriva dopo la cessione</h2>
+<p>Se la cessione è già in busta paga, il pignoramento successivo può arrivare fino a metà dello stipendio meno la rata ceduta. Resta però il limite di ${H.src('cpc545')}: per i crediti ordinari si pignora al massimo un quinto, e più pignoramenti per cause diverse non superano insieme la metà. Su uno stipendio di ${H.eur(N(H))} la metà vale ${H.eur(N(H) * H.P.pignoramento.tetto_cumulo)}.</p>
+<h2>Durata, lavoro e garanzie</h2>
+<p>La cessione vale al massimo un quinto del netto e dura al massimo dieci anni (${H.src('dpr180_5')}). Per i privati e i contratti a termine vale ${H.src('dpr180_52')}, con l’assicurazione obbligatoria prevista da ${H.src('dpr180_54')}. Se sulla busta paga vuoi aggiungere un secondo prestito, la strada è ${H.a('delega-di-pagamento', 'la delega di pagamento')}; per i dipendenti pubblici le durate sono solo cinque o dieci anni, come spiega ${H.a('cessione-quinto-dipendenti-pubblici', 'la pagina sugli statali')}.</p>`,
+  },
+  en: {
+    slug: 'salary-assignment-garnishment', nav: 'Salary and garnishment', card: 'How much you can still assign when your pay is already garnished.',
+    title: 'Salary assignment and garnishment 2026: the Italian caps',
+    description: 'Salary assignment in Italy when your wages are already garnished: work out the instalment you can still assign, the two-fifths cap and what is left in your pay.',
+    h1: 'Salary assignment and garnishment on the same payslip',
+    intro: 'A salary assignment (cessione del quinto) and a garnishment (pignoramento) can both hit the same payslip. The law ties them together with a shared cap: here you see what instalment you can still assign and what a creditor could take later.',
+    resume: (H) => `When your pay is already garnished, a salary assignment is still possible, but it shrinks. Article 68 of Presidential Decree 180 of 1950 says that, if the garnishment came first, the assignment can reach at most two fifths of net pay minus the part already garnished, and never more than one fifth. Take Marco: he earns ${H.eur(N(H))} net, his fifth is ${H.eur(H.M.quinto(N(H)))} and the two-fifths cap is ${H.eur(due(H))}. With a garnishment of ${H.eur(PG(H))} a month he could assign an instalment of ${H.eur(H.M.cedibileConPignoramento(N(H), PG(H)), 2)}. If the assignment is already running and the garnishment comes later, the creditor can take up to half the pay minus the assigned instalment, and never more than one fifth. The calculator applies both rules to your net monthly pay, without the thirteenth month, and shows what you keep each month. Maintenance debts follow different rules and are not covered here.`,
+    faqs: (H) => [
+      { q: 'With my wages garnished, can I hold two salary assignments at once?', a: 'No. Only one assignment runs on the same salary at a time. The only way to raise fresh cash is a renewal: a new contract whose first job is to pay off the current one. The garnishment stays where it is and keeps reducing the room available, because the two-fifths cap applies to the new contract too.' },
+      { q: 'If the garnishment comes after the assignment, how much does Marco lose?', a: `The creditor can take at most half the pay minus the assigned instalment, and never more than one fifth. On ${H.eur(N(H))} net with an instalment of ${H.eur(H.P.exemple.valeurs.rata_cessione)}, the possible garnishment is ${H.eur(H.M.pignorabileDopoCessione(N(H), H.P.exemple.valeurs.rata_cessione), 2)}: the full fifth, because half the pay still leaves room. Marco would keep ${H.eur(N(H) - H.P.exemple.valeurs.rata_cessione - H.M.pignorabileDopoCessione(N(H), H.P.exemple.valeurs.rata_cessione), 2)}.` },
+      { q: 'Can a fixed-term employee assign one fifth of salary?', a: 'Yes, the law extends the assignment to private-sector staff, fixed-term employees included. There is a limit on length, though: the repayment plan cannot run past the end date of the employment contract. On a short contract there are few instalments, so the amount you can raise drops, even though the fifth stays the same.' },
+      { q: 'Why does a salary assignment require insurance?', a: 'The law requires the loan to be backed by a policy covering death and, for employees, loss of employment. If the job ends or the borrower dies, the insurer covers the remaining debt owed to the lender. When you pay the premium yourself, it is part of the contract APR (TAEG), so it shows up in the cost.' },
+      { q: 'Is the two-fifths cap worked out on gross or net pay?', a: 'On net pay: salary after tax and social security deductions, the figure you read on your payslip. The calculator works on net monthly pay without the thirteenth month. If your net pay moves a lot from month to month, use a cautious average: your employer will do the sums on the real payslip.' },
+    ],
+    body: (H) => `
+<h2>Salary assignment and garnishment: who comes first</h2>
+<p>Everything depends on the order. Under ${H.src('dpr180_68')}, with a garnishment already running the assignment can only use the room up to two fifths of net pay, minus the garnished part, and never more than one fifth. As long as the garnishment stays below one fifth, the instalment does not change; above that, it falls euro for euro. With a garnishment of two fifths there is nothing left to assign. The table uses Marco’s pay.</p>
+${tab(H, false)}
+<h2>A creditor who arrives after the assignment</h2>
+<p>If the assignment is already on the payslip, a later garnishment can reach half the pay minus the assigned instalment. The limit in ${H.src('cpc545')} still applies: for ordinary debts at most one fifth can be garnished, and several garnishments for different reasons cannot together exceed half. On pay of ${H.eur(N(H))} half is ${H.eur(N(H) * H.P.pignoramento.tetto_cumulo)}.</p>
+<h2>Length, job and cover</h2>
+<p>An assignment is capped at one fifth of net pay and at ten years (${H.src('dpr180_5')}). Private-sector and fixed-term staff fall under ${H.src('dpr180_52')}, with the compulsory insurance set by ${H.src('dpr180_54')}. To add a second loan on your payslip, the route is ${H.a('delega-di-pagamento', 'a payment delegation')}; for public employees the only terms are five or ten years, as ${H.a('cessione-quinto-dipendenti-pubblici', 'the public-sector page')} explains.</p>`,
+  },
+});

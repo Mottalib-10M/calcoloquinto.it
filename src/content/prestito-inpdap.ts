@@ -1,0 +1,62 @@
+/** Prestito ex INPDAP : data dalla quale si può rinnovare un piccolo prestito o un pluriennale INPS. */
+import { defineGuide, type Helpers } from '../lib/guide-types';
+import type { DurataInps } from '../lib/engine';
+const PRIMA = '2026-01-27';
+const DUR: DurataInps[] = [12, 24, 36, 48, 60, 12 * 10 as DurataInps];
+const regola = (it: boolean, d: number) => d <= 48
+  ? (it ? `${d / 12 * 5} rate pagate` : `${d / 12 * 5} instalments paid`)
+  : (it ? `${d === 60 ? 2 : 4} anni` : `${d === 60 ? 2 : 4} years`);
+const tab = (H: Helpers, it: boolean) => H.table(
+  [it ? 'Prestito in corso' : 'Current loan', it ? 'Rinnovo dopo' : 'Renewal after', it ? 'Data possibile' : 'Earliest date'],
+  DUR.map((d) => [d <= 48 ? (it ? `Piccolo, ${d} rate` : `Small, ${d} instalments`) : (it ? `Pluriennale, ${d} rate` : `Multi-year, ${d} instalments`), regola(it, d), H.date(H.M.rinnovoInps(PRIMA, d))]),
+  it ? `Prima rata trattenuta il ${H.date(PRIMA)}, tutte le rate pagate regolarmente` : `First instalment deducted on ${H.date(PRIMA)}, every instalment paid on time`,
+  ['l', 'l', 'r']);
+export default defineGuide({
+  id: 'prestito-inpdap', group: 'inps', order: 18, tool: 'mini', mini: 'inpdap',
+  related: ['piccolo-prestito-inps', 'prestito-pluriennale-inps', 'rinnovo-cessione-quinto'],
+  sources: ['inpsPiccolo', 'inpsPluriennale', 'dpr180_39'],
+  it: {
+    slug: 'prestito-inpdap', nav: 'Prestito ex INPDAP', card: 'Da quale data puoi chiedere un nuovo prestito ex INPDAP che estingue quello in corso.',
+    title: 'Prestito INPDAP 2026: quando puoi rinnovare il prestito',
+    description: 'Prestito ex INPDAP: scegli il prestito in corso, piccolo o pluriennale, e la data della prima rata trattenuta e vedi quando puoi chiederne uno nuovo all’INPS.',
+    h1: 'Prestito INPDAP: da quando puoi chiederne uno nuovo',
+    intro: 'Il prestito ex INPDAP oggi si chiede all’INPS, e un prestito in corso si può rinnovare solo dopo un certo numero di rate. Il calcolo ti dà la prima data utile.',
+    resume: (H) => `Molti dipendenti pubblici cercano ancora il prestito INPDAP, ma l’INPDAP è stato soppresso e le sue funzioni sono passate all’INPS nel 2012. I prestiti agli iscritti, il piccolo prestito e il pluriennale diretto, sono gestiti oggi dalla Gestione unitaria delle prestazioni creditizie e sociali. La domanda che conta, per chi ha già un prestito, è quando si può chiederne uno nuovo. Per il piccolo prestito il rinnovo è possibile dopo aver pagato ${H.num(H.P.inps.rinnovo_rate_per_anno)} rate per ogni anno di durata: dieci rate su un prestito in 24, venti su uno in 48. Per il pluriennale servono due anni se dura cinque, quattro se dura dieci, oppure un anno dopo un’estinzione anticipata. Il nuovo prestito chiude quello vecchio: il debito residuo viene trattenuto dalla somma erogata e ricevi la differenza. Con la prima rata trattenuta il ${H.date(PRIMA)}, un piccolo prestito in 24 rate si può rinnovare dal ${H.date(H.M.rinnovoInps(PRIMA, 24))}.`,
+    faqs: (H) => [
+      { q: 'Dove si chiede oggi un prestito ex INPDAP?', a: 'All’INPS, che ha assorbito l’INPDAP. Il nome sopravvive nell’uso comune, ma i prestiti sono quelli della Gestione unitaria delle prestazioni creditizie e sociali e sono riservati ai suoi iscritti: dipendenti pubblici e pensionati iscritti. Possono chiederli anche gli iscritti al Fondo credito ex IPOST. Chi non è iscritto non può accedervi e resta con i prestiti del mercato.' },
+      { q: 'Se rinnovo il prestito ex INPDAP, ricevo l’intero nuovo importo?', a: 'No. Il nuovo prestito estingue quello in corso: l’INPS trattiene dalla nuova somma il debito residuo ancora da pagare, e a te arriva solo la differenza, al netto anche delle spese e del premio del Fondo rischi. Prima di chiedere il rinnovo conviene quindi conoscere il residuo, che puoi chiedere all’INPS.' },
+      { q: 'Una rata saltata sposta la data del rinnovo?', a: 'Sì. Il calcolatore conta le rate come se fossero state tutte trattenute alla scadenza, mese dopo mese. Se una rata non è stata trattenuta, per una sospensione o un ritardo, il numero di rate pagate si raggiunge più tardi e la data utile slitta in avanti dello stesso numero di mesi.' },
+      { q: 'Ho estinto in anticipo un pluriennale: quando posso rinnovarlo?', a: `Dopo un’estinzione anticipata del pluriennale serve attendere un anno prima di chiedere un nuovo prestito. È la stessa regola che l’articolo 39 del DPR 180/1950 prevede per la cessione del quinto. Il calcolatore parte invece dalla prima rata e ti dà la data per un prestito ancora in corso; per la cessione vedi il ${H.a('rinnovo-cessione-quinto', 'rinnovo della cessione del quinto')}.` },
+    ],
+    body: (H) => `
+<h2>Come si calcola la data di rinnovo del prestito INPDAP</h2>
+<p>Il calcolatore parte dalla data della prima rata trattenuta. Per un piccolo prestito aggiunge i mesi necessari a pagare ${H.num(H.P.inps.rinnovo_rate_per_anno)} rate per anno di durata e restituisce il mese dell’ultima rata richiesta. Per un pluriennale aggiunge due o quattro anni alla prima rata. Le regole sono nelle schede ufficiali del ${H.src('inpsPiccolo', 'piccolo prestito')} e del ${H.src('inpsPluriennale', 'pluriennale diretto')}.</p>
+${tab(H, true)}
+<h2>Perché le regole sono quelle della cessione</h2>
+<p>Gli intervalli del pluriennale ricalcano l’articolo 39 del DPR 180/1950 (${H.src('dpr180_39')}), che regola il rinnovo della cessione del quinto: due anni per i prestiti quinquennali, quattro per i decennali, un anno dopo l’estinzione anticipata. Il piccolo prestito segue invece la regola delle rate pagate, perché dura al massimo quattro anni.</p>
+<h2>Prima di chiedere il nuovo prestito</h2>
+<p>Controlla il debito residuo e la somma netta che ti resterà dopo la trattenuta. Per la rata e il TAEG del nuovo prestito usa il calcolo del ${H.a('piccolo-prestito-inps', 'piccolo prestito INPS')} o del ${H.a('prestito-pluriennale-inps', 'prestito pluriennale INPS')}.</p>`,
+  },
+  en: {
+    slug: 'ex-inpdap-loan-renewal', nav: 'Ex-INPDAP loan', card: 'From what date you can apply for a new ex-INPDAP loan that pays off the current one.',
+    title: 'INPDAP loan 2026: when you can renew it through INPS',
+    description: 'Ex-INPDAP loan renewal: choose your current INPS loan, small or multi-year, and the date of the first instalment deducted to see when you can apply again.',
+    h1: 'INPDAP loan: when you can apply for a new one',
+    intro: 'An ex-INPDAP loan is now requested from INPS, and a running loan can only be renewed after a set number of instalments. The tool gives you the earliest date.',
+    resume: (H) => `Many public employees in Italy still search for an INPDAP loan, but INPDAP, the former public-sector pension and credit body, was abolished and merged into INPS in 2012. Loans to members, the small loan (piccolo prestito) and the direct multi-year loan (pluriennale diretto), are now run by the INPS Gestione unitaria credit fund. The question that matters if you already have one is when you can take a new one. For the small loan, renewal is possible once you have paid ${H.num(H.P.inps.rinnovo_rate_per_anno)} instalments for each year of the term: ten on a 24-month loan, twenty on a 48-month one. For the multi-year loan you need two years on a five-year loan, four on a ten-year one, or a year after paying it off early. The new loan closes the old one: the outstanding balance is deducted from the sum paid out and you receive the difference. With the first instalment deducted on ${H.date(PRIMA)}, a 24-instalment small loan can be renewed from ${H.date(H.M.rinnovoInps(PRIMA, 24))}.`,
+    faqs: (H) => [
+      { q: 'Where do I apply for an ex-INPDAP loan today?', a: 'To INPS, which absorbed INPDAP. The old name lives on in everyday use, but the loans are those of the Gestione unitaria credit fund and are reserved for its members: public employees and member pensioners. Members of the former IPOST credit fund can apply too. Anyone outside these funds cannot use them and is left with loans on the open market.' },
+      { q: 'If I renew an ex-INPDAP loan, do I get the full new amount?', a: 'No. The new loan pays off the current one: INPS deducts the balance still owed from the new sum and you receive only the difference, also net of the fee and the risk fund premium. Before applying it is worth knowing that balance, which you can ask INPS for.' },
+      { q: 'Does a missed instalment push back the renewal date?', a: 'Yes. The calculator counts instalments as if each one was deducted on time, month after month. If an instalment was not deducted, because of a suspension or a delay, you reach the required number of instalments later and the earliest date moves forward by the same number of months.' },
+      { q: 'I paid off a multi-year loan early: when can I apply again?', a: `After early repayment of a multi-year loan you wait one year before applying for a new one. It is the same rule that article 39 of Presidential Decree 180/1950 sets for salary assignment. The calculator instead starts from the first instalment and gives the date for a loan still running; for assignments see ${H.a('rinnovo-cessione-quinto', 'renewing a salary assignment')}.` },
+    ],
+    body: (H) => `
+<h2>How the INPDAP loan renewal date is worked out</h2>
+<p>The calculator starts from the date of the first instalment deducted. For a small loan it adds the months needed to pay ${H.num(H.P.inps.rinnovo_rate_per_anno)} instalments per year of term and returns the month of the last instalment required. For a multi-year loan it adds two or four years to the first instalment. The rules are on the official INPS pages for the ${H.src('inpsPiccolo', 'small loan')} and the ${H.src('inpsPluriennale', 'direct multi-year loan')}.</p>
+${tab(H, false)}
+<h2>Why the rules mirror salary assignment</h2>
+<p>The multi-year intervals follow article 39 of Presidential Decree 180/1950 (${H.src('dpr180_39')}), which governs renewal of a salary assignment (cessione del quinto): two years for five-year loans, four for ten-year ones, one year after early repayment. The small loan uses the instalments-paid rule instead, as it lasts four years at most.</p>
+<h2>Before you apply for the new loan</h2>
+<p>Check the outstanding balance and the net sum left after it is deducted. For the instalment and APR of the new loan use the ${H.a('piccolo-prestito-inps', 'INPS small loan')} or the ${H.a('prestito-pluriennale-inps', 'INPS multi-year loan')} calculator.</p>`,
+  },
+});
