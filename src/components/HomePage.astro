@@ -30,8 +30,8 @@ const q = H.M.trimestreCorrente(H.today);
 const valori: Array<[string, string]> = [
   [it ? 'Quota cedibile dello stipendio o della pensione' : 'Assignable share of pay or pension', it ? 'un quinto del netto' : 'one fifth of net'],
   [it ? 'Durata massima' : 'Maximum term', it ? `${P.quinto.durata_max_mesi} mesi` : `${P.quinto.durata_max_mesi} months`],
-  [it ? 'Soglia di usura, cessione oltre 15.000 €' : 'Usury cap, assignment above €15,000', H.pct(H.M.soglia('cessione_oltre', q).soglia / 100, 3)],
-  [it ? 'Soglia di usura, cessione fino a 15.000 €' : 'Usury cap, assignment up to €15,000', H.pct(H.M.soglia('cessione_15', q).soglia / 100, 3)],
+  [it ? `Soglia di usura, cessione oltre ${H.eur(P.usura.limite_cessione)}` : `Usury cap, assignment above ${H.eur(P.usura.limite_cessione)}`, H.pct(H.M.soglia('cessione_oltre', q).soglia / 100, 4)],
+  [it ? `Soglia di usura, cessione fino a ${H.eur(P.usura.limite_cessione)}` : `Usury cap, assignment up to ${H.eur(P.usura.limite_cessione)}`, H.pct(H.M.soglia('cessione_15', q).soglia / 100, 4)],
   [it ? 'Pensione impignorabile' : 'Pension exempt from garnishment', H.eur(H.M.pensioneImpignorabile(), 2)],
 ];
 const passi = it

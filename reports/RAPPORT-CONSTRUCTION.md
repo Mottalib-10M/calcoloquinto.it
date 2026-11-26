@@ -31,3 +31,54 @@ DPR 180/1950 art. 1, 2, 5, 6, 39, 52, 54, 66, 68, 70 ; c.p.c. 545 ; c.c. 1269, 1
 - `lib/mini-specs.ts` charge tout `minis/*.ts` sauf `_*` : un fichier de test non préfixé y serait enregistré comme mini (nommé `_minis.test.ts` ici).
 - `check-trame.py` : le motif de disclaimer ne reconnaît pas « non sono consulenza » ni « not advice » seuls.
 - `new-site.py` inscrit un symbole de bandes (CQ) alors que §19.1 exige un dessin propre : la bascule vers « propre » n'a pas de commande.
+
+---
+
+# Relecture avant tests — 2026-11-26
+
+Textes officiels relus le 2026-11-26 et gardés dans `reports/sources-lues/*.txt` (une source par fichier, URL en première ligne ; scripts `lire.py`, `lire2.py`). Trois relectures phrase par phrase par sous-agents (lecture seule), vérifiées ensuite sur le texte ; corrections appliquées par moi et par deux d'entre eux (le troisième a vu son écriture refusée : j'ai appliqué ses corrections moi-même).
+
+## Confirmé (source lue, mot pour mot)
+- Assegno sociale 2026 : 546,24 €/mois, 7 101,12 €/an — inps.it, fiche Assegno sociale (« L'importo dell'Assegno per il 2026 è pari a 546,24 euro »).
+- Les 32 TEGM 2026 (8 catégories × 4 trimestres), dates d'application, majorations de mora 1,9 / 3,1 — 4 décrets MEF, Allegato A, couche texte des PDF (dt.mef.gov.it). Seuil 15 000 € de la cessione : « fino a 15.000 / oltre 15.000 ».
+- Formule du seuil (¼ + 4 points, écart ≤ 8) — L. 108/1996 art. 2 c. 4 ; plafond de 8 points vérifié sur le revolving (16,07 → 24,0700).
+- Table TAEG INPS (36 valeurs, âges minimaux, 90 ans) et TAN 4,25 % / 3,50 % — PDF INPS, **couche texte** (plus seulement « à l'œil »).
+- Échelle ISEE 1 ; 1,57 ; 2,04 ; 2,46 ; 2,85 ; + 0,35 — DPCM 159/2013 all. 1 (version en vigueur au 1-1-2026).
+- DPR 180/1950 art. 1, 5, 6, 39, 52, 54, 66, 68, 70 ; c.p.c. 545 ; c.c. 1269, 1815 ; c.p. 644 ; DL 394/2000 art. 1 ; TUB 120-quater, 125-sexies, 128-bis ; CCII 67, 69, 74, 77, 268, 279, 280, 282, 283 ; L. 77/1955 art. 4 ; L. 108/1996 art. 17 ; DL 381/1995 art. 3-bis (normattiva.it) ; code de conduite SIC art. 5 c. 6, art. 9, all. 2 (garanteprivacy.it, docweb 9141941) ; fiches INPS cessione pensione, piccolo prestito, pluriennale.
+
+## Corrigé selon la source (cas importants)
+- **3 URL de sources fausses** : `~art120-quater`, `~art125-sexies`, `~art3-bis` ouvraient les art. 120, 125 et 3 ; forme correcte sans tiret (`~art120quater`…). Les pages citaient donc le mauvais article.
+- **Esdebitazione incapiente (art. 283 c. 2)** : la loi compare au seuil le revenu « dedotte le spese di produzione del reddito e quanto occorrente al mantenimento ». L'outil ne déduisait pas le mantenimento et le texte invoquait une « pratique des OCC » sans source : champ « Spese per vivere » ajouté, mention retirée (pages, accueil, méthode). Suites sur 3 ans réécrites (dette de nouveau exigible sur les utilités nouvelles, déclaration annuelle, un prêt n'est pas une utilité).
+- **Sovraindebitamento** : l'esdebitazione dell'incapiente vaut pour toute personne physique (l'outil la refusait au non-consommateur) ; déjà libéré dans les 5 ans ou 2 fois → ni ristrutturazione (art. 69) ni concordato minore (art. 77), et la liquidation ne libère pas forcément (art. 280) ; art. 282 n'est plus « di diritto » (titre et texte de 2024) ; créancier : pas d'ouverture **sous** 50 000 € et débiteur insolvent ; moratoire « fino a due anni dall'omologazione », intérêts légaux.
+- **Usure** : le TAEG au-dessus du seuil n'est plus affiché comme « usurario » mais comme signal à faire vérifier (la loi compare un taux hors impôts et taxes, art. 644 c.p.) ; moment de la convention (DL 394/2000) ; seuils à 4 décimales comme l'Allegato A ; ligne « Calcolo » juste quand l'écart de 8 points joue.
+- **CRIF** : préavis de 15 jours « dalla spedizione » (pas de la réception), art. 5 c. 6 (pas art. 4) ; 12/24 mois depuis l'enregistrement de la régularisation, sous condition ; 90 jours depuis l'enregistrement de l'issue ; réponse sous un mois ; l'ABF n'est pas dans le code.
+- **Protêts** : riabilitazione = payé + aucun autre protêt + un an, presidente del tribunale **ou atto notarile**, puis demande de cancellazione ; giudice di pace au 31-10-2027 = modification reportée (note 24), pas le texte en vigueur ; 5 ans « dalla data della registrazione » (l'outil dit « non prima del »).
+- **Cessione** : TFR (art. 52 : le quinto ne s'y applique pas, la page disait l'inverse) ; art. 39 (l'année d'attente est une exception dans les 2/4 ans) ; art. 70 ne vise pas les pignoramenti ; art. 68 (cession notifiée) ; art. 6 limité à l'État ; liste INPS complète des pensions exclues ; contrôles INPS selon la fiche.
+- **Remboursement anticipé** (125-sexies) : phrase italienne inversée sur les 10 000 € ; plafond « intérêts restants » ajouté au moteur ; exemptions complètes ; réduction du coût étendue à tous les coûts.
+- **Surroga** (120-quater) : 30 jours ouvrés depuis la demande du client à la nouvelle banque ; conditions convenues avec la nouvelle banque (la durée peut changer) ; rinegoziazione « senza spese » dans le cas de l'art. c. 5.
+- **INPS** : doppia mensilità (la page disait « quattro mensilità sono il tetto ») ; TAEG « indicativi » selon l'INPS ; « Rata equivalente INPS » dans le comparatif ; Fondo rischi « varia » ; IPOST = autre table.
+- **Paramètres** : seuil 15 000 € lu dans `usura.limite_cessione` (HomePage, textes, aide du champ) ; source `mefCorrente` = décret du trimestre du build (plus de `mef2026q4` en dur dans les pages) ; nouveaux paramètres sourcés (`sovraindebitamento`, `rimborso.soglia_mesi`, `crif.risposta_*`, `protesto.esecuzione_giorni`, `inps.doppia_*`…) ; nombres écrits en lettres remplacés par les paramètres dans les pages relues.
+
+## Retiré (non trouvé dans une source lue)
+« Pratique des OCC » ; « l'INPS non dà corso alla trattenuta » ; « INPDAP soppresso nel 2012 » ; « sans avoir à prouver un dommage », notaire et impôts de la surroga ; « I passaggi, in pratica » ; « se cambi lavoro » et « doppio quinto » (delega) ; jurisprudence sur la mora ; « gli assegni seguono una disciplina propria » ; « spesso un errore di procedura » ; conseils d'achat (« conviene », « non firmare », motifs d'emprunt, « Risparmio con il prestito INPS »).
+
+## Non lu / à relire par un humain
+- **Trattamento minimo 2026** : page INPS non trouvée (URL devinées en 404) → aucun chiffre à l'écran, champ facultatif.
+- **Fondo rischi INPS** : table non lue → aucun chiffre à l'écran.
+- Version **antérieure** de l'art. 125-sexies (contrats déjà signés) ; portée de l'art. 39 pour salariés privés et retraités ; art. 13, 23, 69 du DPR 180 ; art. 115 TUB ; règlement d'application du registre des protêts ; base de mesure du seuil de 15 000 € (capital ou somme reçue).
+- L'ABF comme voie après réclamation écrite : lu sur arbitrobancariofinanziario.it (hors liste des domaines officiels), cité via TUB 128-bis.
+- Titres/H1 statiques avec « cinque o dieci anni » ; exemples de quelques outils en `def:` hors `params.exemple`.
+- 2027 : assegno sociale et décret T1 2027 à ajouter fin décembre ; après le 1-1-2027 sans mise à jour, les pages diraient encore « in questo trimestre » avec les valeurs du T4 2026.
+- SERP géolocalisé et volumes : inchangés (non faits).
+
+## Lecture du HTML produit
+Accueil + 6 pages par langue. Corrigé : interface italienne au « Lei » (« Scelga », « Inserisca ») alors que les textes tutoient ; un outil sans étape suivante (protesto) ; sigles développés dans les libellés (TAEG, TAN, SECCI, TEGM, OCC) ; « nucleo » → « famiglia » ; citation d'article dans un résultat (delega). Aucun reste d'un autre site.
+
+## État
+`npm run build` : 64 pages. `npx vitest run` : 189 tests verts. `npm run check:statique` : exit 0 (10 avertissements « liste courte réglée d'avance », inchangés). Plan de test : `reports/PLAN-TEST.md`.
+
+## Défauts de factory nouveaux
+- URL Normattiva des articles « bis/quater/sexies » : le tiret (`~art120-quater`) renvoie l'article de base sans erreur ; `check-sources` ne peut pas le voir (page 200).
+- Normattiva ne sert le texte des actes à annexe (DPR 180, codes) que par `/atto/caricaArticolo` avec la session : un simple GET ne « lit » rien.
+- Le test « aucun nombre ≥ 100 » se contourne en écrivant les nombres en lettres (« quindicimila », « centoventi », `12 * 10`).
+- `libelles-trame.ts` (it) mêle « Lei » et « tu ».

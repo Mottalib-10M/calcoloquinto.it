@@ -1,27 +1,40 @@
 import { T, type L } from './_kit';
 import type { MiniSpec, MiniInput } from '../mini-types';
+import { P } from '../engine/params';
+const E = P.esdebitazione, S = P.sovraindebitamento;
 const sn = (l: L, id: string, label: string): MiniInput => ({ id, label, def: 0, choisir: label, options: [{ value: '1', label: T(l, 'Sì', 'Yes') }, { value: '2', label: 'No' }] });
 export default (l: L): MiniSpec => ({
   title: T(l, 'Quale procedura del Codice della crisi', 'Which Crisis Code procedure fits'),
   cta: '',
   inputs: [
-    { id: 'chi', label: T(l, 'Sei', 'You are'), def: 0, choisir: T(l, 'Consumatore o professionista?', 'Consumer or self-employed?'), options: [{ value: '1', label: T(l, 'Consumatore', 'Consumer') }, { value: '2', label: T(l, 'Professionista o piccola impresa', 'Self-employed or small business') }] },
-    sn(l, 'gia', T(l, 'Hai già avuto un’esdebitazione negli ultimi 5 anni (o due in tutto)?', 'Have you had a discharge in the last 5 years (or two in all)?')),
+    { id: 'chi', label: T(l, 'I debiti nascono da', 'Your debts come from'), def: 0, choisir: T(l, 'Vita privata o attività?', 'Private life or a business?'), options: [{ value: '1', label: T(l, 'Vita privata (consumatore)', 'Private life (consumer)') }, { value: '2', label: T(l, 'Lavoro autonomo o piccola impresa', 'Self-employment or a small business') }] },
+    sn(l, 'gia', T(l, `Un giudice ti ha già liberato dai debiti (esdebitazione) negli ultimi ${E.ostativo_anni} anni, o ${E.ostativo_volte} volte in tutto?`, `Has a court already released you from your debts (discharge) in the last ${E.ostativo_anni} years, or ${E.ostativo_volte} times in all?`)),
     sn(l, 'reddito', T(l, 'Puoi pagare ai creditori almeno una parte ogni mese?', 'Can you pay creditors at least something each month?')),
     sn(l, 'beni', T(l, 'Hai beni (casa, auto, risparmi) da poter vendere?', 'Do you own assets (home, car, savings) that could be sold?')),
   ],
   run: (v) => {
-    if (v.gia === 1) return { verdict: true, head: [T(l, 'Procedura', 'Procedure'), T(l, 'Ristrutturazione e incapiente esclusi', 'Restructuring and no-assets discharge barred')], rows: [[T(l, 'Possibile', 'Possible'), T(l, 'liquidazione controllata', 'supervised liquidation')]], note: T(l, 'Chi è stato esdebitato negli ultimi cinque anni, o due volte, non accede alla ristrutturazione del consumatore; l’esdebitazione dell’incapiente si ottiene una volta sola.', 'Anyone discharged in the last five years, or twice, cannot use consumer restructuring; the no-assets discharge is granted once only.'), sources: T(l, 'Codice della crisi, artt. 69, 268, 283.', 'Business Crisis Code, arts 69, 268, 283.') };
+    const occ: [string, string] = [T(l, 'Chi aiuta', 'Who helps'), T(l, 'un organismo di composizione della crisi (OCC)', 'a crisis settlement body (OCC)')];
+    // Art. 69 et 77 : esdebitato dans les 5 ans ou 2 fois → ni ristrutturazione ni concordato minore ; art. 280 d), e) : la liquidation reste ouverte, sa libération non.
+    if (v.gia === 1) return { verdict: true, head: [T(l, 'Procedura ancora possibile', 'Procedure still open'), T(l, 'Liquidazione controllata', 'Supervised liquidation')], rows: [[T(l, 'Escluse', 'Barred'), T(l, 'ristrutturazione dei debiti e concordato minore', 'debt restructuring and minor composition')], [T(l, 'Nuova liberazione dai debiti', 'New release from debts'), T(l, `solo se sono passati ${E.ostativo_anni} anni dalla precedente, e mai una terza volta`, `only if ${E.ostativo_anni} years have passed since the last one, and never a third time`)], occ], note: T(l, `Chi è stato esdebitato nei ${E.ostativo_anni} anni prima della domanda, o già ${E.ostativo_volte} volte, non accede alla ristrutturazione del consumatore né al concordato minore. La liquidazione controllata può essere aperta, ma non libera dai debiti se la precedente esdebitazione è troppo recente. L’esdebitazione dell’incapiente si ottiene una volta sola.`, `Anyone discharged in the ${E.ostativo_anni} years before applying, or already ${E.ostativo_volte} times, cannot use consumer restructuring or the minor composition. Supervised liquidation can be opened, but it does not release the debts if the previous discharge is too recent. The no-assets discharge is granted once only.`), sources: T(l, 'Codice della crisi, artt. 69, 77, 268, 280, 282, 283.', 'Business Crisis Code, arts 69, 77, 268, 280, 282, 283.') };
     const rows: Array<[string, string]> = [];
     let head: string;
-    if (v.reddito === 1) { head = v.chi === 1 ? T(l, 'Ristrutturazione dei debiti del consumatore', 'Consumer debt restructuring') : T(l, 'Concordato minore', 'Minor composition with creditors'); rows.push([T(l, 'Alternativa', 'Alternative'), T(l, 'liquidazione controllata', 'supervised liquidation')]); }
-    else if (v.beni === 1) { head = T(l, 'Liquidazione controllata', 'Supervised liquidation'); rows.push([T(l, 'Esdebitazione', 'Discharge'), T(l, 'dopo 3 anni dall’apertura', '3 years after opening')]); }
-    else { head = v.chi === 1 ? T(l, 'Esdebitazione dell’incapiente', 'Discharge with no assets') : T(l, 'Liquidazione controllata', 'Supervised liquidation'); rows.push([T(l, 'Soglia di reddito', 'Income threshold'), T(l, 'vedi il calcolo dell’esdebitazione', 'see the discharge calculator')]); }
-    rows.push([T(l, 'Chi aiuta', 'Who helps'), T(l, 'un OCC (organismo di composizione della crisi)', 'an OCC (crisis settlement body)')]);
+    if (v.reddito === 1) {
+      head = v.chi === 1 ? T(l, 'Ristrutturazione dei debiti del consumatore', 'Consumer debt restructuring') : T(l, 'Concordato minore', 'Minor composition with creditors');
+      if (v.chi !== 1) rows.push([T(l, 'Condizione', 'Condition'), T(l, 'l’attività prosegue, oppure arrivano risorse esterne', 'the business carries on, or outside funds are brought in')]);
+      rows.push([T(l, 'Alternativa', 'Alternative'), T(l, 'liquidazione controllata', 'supervised liquidation')]);
+    } else if (v.beni === 1) { head = T(l, 'Liquidazione controllata', 'Supervised liquidation'); rows.push([T(l, 'Liberazione dai debiti', 'Release from debts'), T(l, `dopo ${E.liquidazione_anni} anni dall’apertura, o alla chiusura se arriva prima`, `${E.liquidazione_anni} years after opening, or at closure if earlier`)]); }
+    else {
+      // Art. 283 c. 1 : « debitore persona fisica », consommateur ou non.
+      head = T(l, 'Esdebitazione dell’incapiente', 'Discharge with no assets');
+      if (v.chi !== 1) rows.push([T(l, 'Per chi', 'For whom'), T(l, 'solo persone fisiche, non società', 'individuals only, not companies')]);
+      rows.push([T(l, 'Soglia di reddito', 'Income threshold'), T(l, 'vedi il calcolo dell’esdebitazione', 'see the discharge calculator')]);
+    }
+    rows.push(occ);
     return {
-      verdict: true, head: [T(l, 'Procedura che fa per te', 'Procedure that fits'), head], rows,
-      details: T(l, 'Nella ristrutturazione il consumatore propone un piano, anche con la falcidia della cessione del quinto, e può chiedere una moratoria fino a due anni per i crediti privilegiati. Il concordato minore è per professionisti e piccole imprese. La liquidazione controllata vende i beni e porta all’esdebitazione dopo tre anni. La scelta finale spetta al giudice, su relazione dell’OCC.', 'In restructuring the consumer proposes a plan, which can cut the salary assignment, and may ask for a moratorium of up to two years on preferential claims. The minor composition is for the self-employed and small businesses. Supervised liquidation sells the assets and leads to discharge after three years. The court decides, on the OCC’s report.'),
-      sources: T(l, 'Codice della crisi, artt. 67, 69, 74, 268, 282, 283.', 'Business Crisis Code, arts 67, 69, 74, 268, 282, 283.'),
+      verdict: true, head: [T(l, 'Procedura più vicina al tuo caso', 'Procedure closest to your case'), head], rows,
+      go: v.reddito !== 1 && v.beni !== 1 ? [T(l, 'Calcola la soglia di reddito →', 'Work out the income threshold →'), T(l, '/it/esdebitazione/', '/en/debt-discharge-no-assets/')] : undefined,
+      details: T(l, `Nella ristrutturazione il consumatore propone un piano, che può ridurre anche i debiti nati da una cessione del quinto e rinviare fino a ${S.moratoria_anni} anni dall’omologazione, con gli interessi legali, il pagamento dei crediti con privilegio, pegno o ipoteca. Il concordato minore è per chi non è consumatore, quando permette di proseguire l’attività o con risorse esterne. La liquidazione controllata vende i beni; la liberazione dai debiti è dichiarata dal tribunale dopo ${E.liquidazione_anni} anni dall’apertura, o alla chiusura se arriva prima, se non c’è stata colpa grave, malafede o frode. Per una persona fisica la liquidazione si apre solo se l’OCC attesta che c’è un attivo da distribuire. Il risultato è un orientamento: decide il giudice, sulla relazione dell’OCC.`, `In restructuring the consumer proposes a plan, which may also cut debts arising from a salary assignment and defer for up to ${S.moratoria_anni} years from court approval, with statutory interest, payment of claims secured by a lien, pledge or mortgage. The minor composition is for non-consumers, when it lets the business carry on or with outside funds. Supervised liquidation sells the assets; the court declares the release from debts ${E.liquidazione_anni} years after opening, or at closure if earlier, provided there was no gross negligence, bad faith or fraud. For an individual, liquidation opens only if the OCC certifies there are assets to distribute. The result is a pointer: the court decides, on the OCC’s report.`),
+      sources: T(l, 'Codice della crisi, artt. 67, 69, 74, 77, 268, 279, 280, 282, 283.', 'Business Crisis Code, arts 67, 69, 74, 77, 268, 279, 280, 282, 283.'),
     };
   },
 });

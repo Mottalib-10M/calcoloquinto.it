@@ -8,9 +8,9 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'residuo', label: T(l, 'Debito residuo', 'Balance'), def: EX.mutuo_residuo, unit: '€', max: 5000000 },
     { id: 'anni', label: T(l, 'Anni che mancano', 'Years left'), def: EX.mutuo_anni, max: 40 },
-    { id: 'tasso', label: T(l, 'Tasso attuale (TAN)', 'Current rate (TAN)'), def: EX.mutuo_tasso, unit: '%', max: 20, decimals: 2 },
-    { id: 'anni2', label: T(l, 'Nuova durata residua (anni)', 'New remaining term (years)'), def: 25, max: 40 },
-    { id: 'tasso2', label: T(l, 'Nuovo tasso (TAN)', 'New rate (TAN)'), def: EX.mutuo_tasso, unit: '%', max: 20, decimals: 2 },
+    { id: 'tasso', label: T(l, 'Tasso d’interesse attuale (TAN, senza spese)', 'Current interest rate (TAN, without charges)'), def: EX.mutuo_tasso, unit: '%', max: 20, decimals: 2 },
+    { id: 'anni2', label: T(l, 'Nuova durata residua (anni)', 'New remaining term (years)'), def: EX.mutuo_anni_nuovi, max: 40 },
+    { id: 'tasso2', label: T(l, 'Nuovo tasso d’interesse (TAN)', 'New interest rate (TAN)'), def: EX.mutuo_tasso, unit: '%', max: 20, decimals: 2 },
   ],
   run: (v) => {
     const c = confrontoMutuo(v.residuo, v.anni, v.tasso, v.anni2, v.tasso2);
@@ -23,7 +23,8 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Interessi residui oggi', 'Interest left today'), eur(c.interessiOra, l)],
         [T(l, 'Interessi con la rinegoziazione', 'Interest after renegotiating'), eur(c.interessiNuovi, l)],
       ],
-      details: T(l, 'La rinegoziazione si fa con la tua banca, che non è obbligata ad accettare. Se la banca rifiuta e chiedi la surroga, la legge le consente di proporre condizioni nuove prima che il mutuo passi a un’altra banca.', 'Renegotiation is agreed with your own lender, which does not have to accept. If it refuses and you ask to switch, the law lets it offer new terms before the mortgage moves to another lender.'),
+      go: [T(l, 'Vedi cosa cambia spostando il mutuo →', 'See what changes if you move the mortgage →'), T(l, '/it/surroga-mutuo/', '/en/mortgage-portability/')],
+      details: T(l, 'La rinegoziazione è un accordo con la tua banca per cambiare le condizioni del contratto in corso. Quando intendi chiedere la surroga, la legge lascia a te e alla banca la possibilità di concordare la variazione senza spese, con una scrittura privata anche non autenticata. Fuori da questo caso l’articolo non dice nulla sui costi: dipendono dal contratto e dall’accordo. Surroga e rinegoziazione non fanno perdere i benefici fiscali.', 'Renegotiation is an agreement with your own lender to change the terms of the current contract. When you intend to switch, the law leaves you and the lender free to agree the change at no cost, by a private written agreement that need not be notarised. Outside that case the article says nothing about costs: they depend on the contract and the agreement. Neither switching nor renegotiating loses you any tax benefits.'),
       sources: T(l, 'Testo unico bancario, art. 120-quater, comma 5.', 'Consolidated Banking Act, art. 120-quater(5).'),
     };
   },

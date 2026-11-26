@@ -38,7 +38,7 @@ export const quinto = (netto: number) => netto * P.quinto.frazione;
 export const cedibileConPignoramento = (netto: number, pign: number) => Math.max(0, Math.min(quinto(netto), netto * P.quinto.pign_prima_tetto - pign));
 /** Art. 68 : pignoramento successivo → ≤ 1/2 − quota ceduta, et ≤ 1/5 (c.p.c. 545). */
 export const pignorabileDopoCessione = (netto: number, ceduta: number) => Math.max(0, Math.min(netto * P.pignoramento.quota_stipendio, netto * P.quinto.pign_dopo_tetto - ceduta));
-/** Art. 66, 70 : delega ≤ 1/5, et cessione + delega (+ pignoramenti) ≤ 1/2 sans accord de l'administration. */
+/** Art. 66 : delega ≤ 1/5 ; art. 70 : cessione + delega ≤ 1/2 sans accord de l'administration. Les pignoramenti, que l'art. 70 ne nomme pas, sont comptés dans la moitié par prudence (dit à l'écran). */
 export const delegaMassima = (netto: number, cessione: number, pign = 0) => Math.max(0, Math.min(quinto(netto), netto * P.quinto.tetto_complessivo - cessione - pign));
 /** Art. 1 : pension → 1/5 du net, sans descendre sous le trattamento minimo (si connu). */
 export const cedibilePensione = (netto: number, minimo = 0) => Math.max(0, Math.min(quinto(netto), minimo > 0 ? netto - minimo : Infinity));
@@ -51,9 +51,10 @@ export function simulaQuinto(netto: number, mesi: number, taeg: number) {
 }
 
 // ── Remboursement anticipé (TUB art. 125-sexies) ──
-export function indennizzo(residuoDebito: number, mesiRestanti: number) {
+/** Indennizzo massimo (c. 4) ; nul si tout le debito residuo est remboursé et ≤ 10 000 € (c. 5 d) ; jamais plus que les intérêts restants. */
+export function indennizzo(residuoDebito: number, mesiRestanti: number, interessiRestanti = Infinity) {
   if (residuoDebito <= P.rimborso.esente_fino) return 0;
-  return residuoDebito * (mesiRestanti > 12 ? P.rimborso.indennizzo_oltre_anno : P.rimborso.indennizzo_entro_anno);
+  return Math.min(residuoDebito * (mesiRestanti > P.rimborso.soglia_mesi ? P.rimborso.indennizzo_oltre_anno : P.rimborso.indennizzo_entro_anno), Math.max(0, interessiRestanti));
 }
 
 // ── Pignoramento (c.p.c. art. 545) ──

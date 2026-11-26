@@ -1,0 +1,130 @@
+tipologia classi di età TAEG
+annuale 19-64 6,91%
+biennale 19-63 5,84%
+triennale 19-62 5,45%
+quadriennale 19-61 5,32%
+quinquennale 22-60 4,35%
+decennale 22-55 4,14%
+65-69 7,56%
+70-74 8,26%
+75-79 9,48%
+80-84 12,02%
+85-89 16,49%
+64-68 6,55%
+69-73 7,33%
+74-78 8,83%
+79-83 11,08%
+84-88 16,00%
+63-67 6,11%
+68-72 6,84%
+73-77 8,25%
+78-82 10,27%
+83-87 15,15%
+62-66 6,03%
+67-71 6,74%
+72-75 7,91%
+76-81 9,74%
+82-86 14,54%
+61-65 4,94%
+66-70 5,60%
+71-75 6,74%
+76-80 8,44%
+81-85 13,02%
+56-60 4,52%
+61-65 4,88%
+66-70 5,69%
+71-75 6,80%
+76-80 9,70%
+decennale 
+66-70
+71-75 
+76-80
+81-85
+86-90 
+quinquennale 
+66-70
+71-75 
+76-80
+81-85
+86-90 
+quadriennale 
+66-70 
+71-75 
+76-80 
+81-85 
+86-90 
+triennale 
+66-70 
+71-75 
+76-80 
+81-85 
+86-90 
+biennale 
+66-70 
+71-75 
+76-80 
+81-85 
+86-90 
+27-65
+32-65
+annuale 
+66-70 
+71-75 
+76-80 
+81-85 
+86-90 
+ TAEG  Gestione Unitaria                       
+per classi di età  (età massima a scadenza 90 anni) 
+classi di età alla 
+scadenza 
+20-65
+21-65
+22-65
+23-65
+tipologia classi di età TAEG
+19-64 3,20%
+65-69 3,82%
+19-63 2,58%
+64-68 3,26%
+tipologia classi di età TAEG
+19-64 4,37%
+65-69 5,00%
+19-63 4,31%
+64-68 5,00%
+19-62 4,36%
+63-67 5,00%
+19-61 4,30%
+62-66 5,00%
+22-60 2,92%
+61-65 3,50%
+22-55 3,13%
+56-60 3,50%
+triennale 
+quadriennale 
+quinquennale 
+decennale 66-70
+27-65
+32-65
+annuale 
+biennale 
+66-70 
+66-70 
+66-70
+annuale 
+biennale 21-65
+66-70 
+22-65
+66-70 
+23-65
+66-70 
+ TAEG  Ipost                      
+per classi di età  (solo per iscritti in servizio) 
+classi di età alla 
+20-65
+ TAEG  Enam                                      
+per classi di età  (solo per iscritti in servizio) 
+classi di età alla 
+scadenza 
+20-65
+21-65
+66-70 

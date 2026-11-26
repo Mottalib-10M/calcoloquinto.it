@@ -118,21 +118,21 @@
    }
   },
   "dl381_3bis": {
-   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1995-09-18;381~art3-bis",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1995-09-18;381~art3bis",
    "label": {
     "it": "DL 381/1995, art. 3-bis – Registro informatico dei protesti",
     "en": "Decree-Law 381/1995, art. 3-bis – Electronic register of protests"
    }
   },
   "tub120q": {
-   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art120-quater",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art120quater",
    "label": {
     "it": "Testo unico bancario, art. 120-quater – Surrogazione nei contratti di finanziamento",
     "en": "Consolidated Banking Act, art. 120-quater – Loan portability"
    }
   },
   "tub125s": {
-   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art125-sexies",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art125sexies",
    "label": {
     "it": "Testo unico bancario, art. 125-sexies – Rimborso anticipato",
     "en": "Consolidated Banking Act, art. 125-sexies – Early repayment"
@@ -162,8 +162,8 @@
   "ccii282": {
    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art282",
    "label": {
-    "it": "Codice della crisi, art. 282 – Esdebitazione di diritto",
-    "en": "Business Crisis Code, art. 282 – Automatic discharge"
+    "it": "Codice della crisi, art. 282 – Condizioni e procedimento di esdebitazione",
+    "en": "Business Crisis Code, art. 282 – Conditions and procedure for discharge"
    }
   },
   "ccii283": {
@@ -258,8 +258,50 @@
   "sicCodice": {
    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9141941",
    "label": {
-    "it": "Garante privacy – Codice di condotta per i sistemi di informazioni creditizie (SIC)",
-    "en": "Data Protection Authority – Code of conduct for credit reference systems (SIC)"
+    "it": "Garante privacy – Codice di condotta per i sistemi di informazioni creditizie (centrali rischi private)",
+    "en": "Data Protection Authority – Code of conduct for credit reference systems (private credit bureaus)"
+   }
+  },
+  "ccii74": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art74",
+   "label": {
+    "it": "Codice della crisi, art. 74 – Proposta di concordato minore",
+    "en": "Business Crisis Code, art. 74 – Minor composition proposal"
+   }
+  },
+  "ccii77": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art77",
+   "label": {
+    "it": "Codice della crisi, art. 77 – Inammissibilità del concordato minore",
+    "en": "Business Crisis Code, art. 77 – When a minor composition is inadmissible"
+   }
+  },
+  "ccii280": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art280",
+   "label": {
+    "it": "Codice della crisi, art. 280 – Condizioni per l’esdebitazione",
+    "en": "Business Crisis Code, art. 280 – Conditions for discharge"
+   }
+  },
+  "cp644": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art644",
+   "label": {
+    "it": "Codice penale, art. 644 – Usura",
+    "en": "Criminal Code, art. 644 – Usury"
+   }
+  },
+  "dl394_1": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2000-12-29;394~art1",
+   "label": {
+    "it": "DL 394/2000, art. 1 – Interessi usurari al momento della pattuizione",
+    "en": "Decree-Law 394/2000, art. 1 – Usury assessed when the rate is agreed"
+   }
+  },
+  "tub128b": {
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art128bis",
+   "label": {
+    "it": "Testo unico bancario, art. 128-bis – Risoluzione stragiudiziale delle controversie (Arbitro bancario finanziario)",
+    "en": "Consolidated Banking Act, art. 128-bis – Out-of-court dispute resolution (Banking and Financial Ombudsman)"
    }
   }
  },
@@ -280,7 +322,11 @@
    "mutuo_residuo": 110000,
    "mutuo_anni": 18,
    "mutuo_tasso": 4.2,
-   "importo": 25000
+   "importo": 25000,
+   "reddito_annuo": 24700,
+   "mutuo_tasso_nuovo": 3.2,
+   "mutuo_anni_nuovi": 25,
+   "prima_rata_inps": "2026-01-27"
   }
  },
  "quinto": {
@@ -319,7 +365,7 @@
   "mensilita": 13
  },
  "usura": {
-  "_note": "L. 108/1996 art. 2 c. 4 : soglia = TEGM × 1,25 + 4 punti, differenza soglia − TEGM ≤ 8 punti. TEGM dai decreti MEF 2026 (Allegato A). Mora : maggiorazione media rilevata 1,9 punti (mutui) e 3,1 (altri), indicata nei decreti.",
+  "_note": "L. 108/1996 art. 2 c. 4 : soglia = TEGM × 1,25 + 4 punti, differenza soglia − TEGM ≤ 8 punti. TEGM dai 4 decreti MEF 2026 (Allegato A), relus le 2026-11-26 sur la couche texte des PDF. Mora (art. 3 c. 5 dei decreti, a fini conoscitivi) : 1,9 punti mutui ipotecari ultraquinquennali, 4,1 leasing, 3,1 altri prestiti.",
   "moltiplicatore": 1.25,
   "punti": 4,
   "scarto_max": 8,
@@ -393,8 +439,8 @@
     ]
    },
    "mutuo_fisso": {
-    "it": "Mutuo a tasso fisso",
-    "en": "Fixed-rate mortgage",
+    "it": "Mutuo ipotecario a tasso fisso",
+    "en": "Mortgage loan, fixed rate",
     "tegm": [
      3.96,
      4.05,
@@ -403,8 +449,8 @@
     ]
    },
    "mutuo_variabile": {
-    "it": "Mutuo a tasso variabile",
-    "en": "Variable-rate mortgage",
+    "it": "Mutuo ipotecario a tasso variabile",
+    "en": "Mortgage loan, variable rate",
     "tegm": [
      4.13,
      4.08,
@@ -413,8 +459,8 @@
     ]
    },
    "revolving": {
-    "it": "Carta revolving",
-    "en": "Revolving credit card",
+    "it": "Credito revolving",
+    "en": "Revolving credit",
     "tegm": [
      15.77,
      16.07,
@@ -436,18 +482,19 @@
   "limite_cessione": 15000
  },
  "rimborso": {
-  "_note": "TUB art. 125-sexies.",
+  "_note": "TUB art. 125-sexies c. 4-5 (relu le 2026-11-26) : indennizzo ≤ 1 % dell'importo rimborsato se vita residua > 1 anno, 0,5 % se ≤ 1 anno, mai oltre gli interessi residui ; non dovuto se si rimborsa l'intero debito residuo ed è ≤ 10 000 €, né per aperture di credito, né se il tasso non è fisso.",
   "indennizzo_oltre_anno": 0.01,
   "indennizzo_entro_anno": 0.005,
-  "esente_fino": 10000
+  "esente_fino": 10000,
+  "soglia_mesi": 12
  },
  "surroga": {
-  "_note": "TUB art. 120-quater : nessun costo, 30 giorni lavorativi, indennizzo 1 % del finanziamento per mese di ritardo.",
+  "_note": "TUB art. 120-quater c. 3, 4, 7 (relu le 2026-11-26) : nessuna penale né onere, 30 giorni lavorativi dalla richiesta del cliente alla nuova banca, 1 % del valore del finanziamento per mese o frazione di ritardo dovuto alla vecchia banca.",
   "giorni_lavorativi": 30,
   "penale_mese": 0.01
  },
  "inps": {
-  "_note": "Schede INPS (piccolo prestito 22-10-2026, pluriennale 30-9-2026) ; TAN e TAEG dalle tabelle INPS in vigore dal 1-5-2020.",
+  "_note": "Schede INPS relues le 2026-11-26 (piccolo prestito mise à jour 22-10-2026, pluriennale 30-9-2026) ; TAN e TAEG dalle tabelle INPS in vigore dal 1-5-2020 (couche texte des PDF). L'INPS qualifie les TAEG d'indicatifs. Fondo rischi : aucune table lue, aucun chiffre à l'écran.",
   "tan_piccolo": 4.25,
   "tan_pluriennale": 3.5,
   "spese_amministrazione": 0.005,
@@ -538,10 +585,13 @@
    "48": 23,
    "60": 27,
    "120": 32
-  }
+  },
+  "doppia_per_anno": 2,
+  "doppia_max": 8,
+  "servizio_min_anni_piccolo": 1
  },
  "esdebitazione": {
-  "_note": "CCII art. 283 c. 2 : soglia = assegno sociale annuo × 1,5 × scala ISEE (DPCM 159/2013 all. 1).",
+  "_note": "CCII art. 283 c. 2 (texte relu le 2026-11-26) : reddito annuo, dedotte le spese di produzione e quanto occorre al mantenimento, non superiore ad assegno sociale × 1,5 × scala ISEE (DPCM 159/2013 all. 1). Art. 283 c. 1 et 9 : 3 ans ; art. 69, 77, 280 : 5 ans / 2 fois ; art. 279, 282 : 3 ans.",
   "moltiplicatore": 1.5,
   "scala": [
    1,
@@ -552,10 +602,12 @@
   ],
   "scala_extra": 0.35,
   "sopravvenienze_anni": 3,
-  "ostativo_anni": 5
+  "ostativo_anni": 5,
+  "ostativo_volte": 2,
+  "liquidazione_anni": 3
  },
  "crif": {
-  "_note": "Codice di condotta SIC, art. 4 e all. 2.",
+  "_note": "Codice di condotta SIC (Garante, docweb 9141941), relu le 2026-11-26 : art. 5 c. 6 (préavis : 15 jours dalla spedizione), art. 7 et all. 2 (durées : 12/24 mois dalla registrazione della regolarizzazione ; 36 mois dalla scadenza contrattuale, max 60 ; demandes 180 jours dalla presentazione, 90 jours dall'aggiornamento con l'esito), art. 9 c. 1 (réponse sous un mois, prorogeable de deux).",
   "preavviso_giorni": 15,
   "ritardo_breve_mesi": 12,
   "ritardo_lungo_mesi": 24,
@@ -563,14 +615,22 @@
   "insoluto_mesi": 36,
   "insoluto_max_mesi": 60,
   "richiesta_giorni": 180,
-  "richiesta_rifiutata_giorni": 90
+  "richiesta_rifiutata_giorni": 90,
+  "risposta_mesi": 1,
+  "risposta_proroga_mesi": 2
  },
  "protesto": {
-  "_note": "L. 77/1955 art. 4 ; L. 108/1996 art. 17 ; DL 381/1995 art. 3-bis.",
+  "_note": "L. 77/1955 art. 4 (12 mois dalla levata ; décision 20 jours, exécution 5 jours) ; L. 108/1996 art. 17 (payé, aucun autre protêt, un an ; presidente del tribunale ou atto notarile ; giudice di pace : modification reportée au 31-10-2027, note 24) ; DL 381/1995 art. 3-bis (5 ans dalla data della registrazione).",
   "cancellazione_mesi": 12,
   "decisione_giorni": 20,
   "riabilitazione_anni": 1,
   "registro_anni": 5,
-  "giudice_pace_dal": "2027-10-31"
+  "giudice_pace_dal": "2027-10-31",
+  "esecuzione_giorni": 5
+ },
+ "sovraindebitamento": {
+  "_note": "CCII art. 67 c. 4 (moratoria fino a due anni dall’omologazione) ; art. 268 c. 2 (domanda del creditore : non si apre sotto 50 000 € di debiti scaduti e non pagati).",
+  "moratoria_anni": 2,
+  "soglia_creditore": 50000
  }
 }

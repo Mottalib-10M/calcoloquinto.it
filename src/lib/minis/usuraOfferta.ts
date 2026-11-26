@@ -19,16 +19,17 @@ export default (l: L): MiniSpec => ({
     const oltre = taeg > s.soglia;
     return {
       verdict: true,
-      head: [T(l, 'TAEG effettivo dell’offerta', 'Actual APR of the offer'), pct(taeg / 100, l, 2)],
-      alert: oltre ? T(l, 'Sopra la soglia: è un tasso usurario. Non firmare; se hai già firmato, gli interessi non sono dovuti.', 'Above the cap: the rate is usurious. Do not sign; if you have signed, no interest is owed.') : undefined,
+      head: [T(l, 'Costo annuo effettivo dell’offerta (TAEG)', 'Actual yearly cost of the offer (APR)'), pct(taeg / 100, l, 2)],
+      alert: oltre ? T(l, 'Con questi numeri il costo supera la soglia di legge. Prima di firmare fai verificare il contratto: se gli interessi sono usurari, non sono dovuti.', 'On these figures the cost is above the legal cap. Have the contract checked before signing: if the interest is usurious, none is owed.') : undefined,
       rows: [
-        [T(l, `Tasso soglia (${trimLabel(qOggi, l)})`, `Usury cap (${trimLabel(qOggi, l)})`), pct(s.soglia / 100, l, 2)],
-        [T(l, 'Tasso medio del mercato (TEGM)', 'Average market rate (TEGM)'), pct(s.tegm / 100, l, 2)],
+        [T(l, `Soglia di usura (${trimLabel(qOggi, l)})`, `Usury cap (${trimLabel(qOggi, l)})`), pct(s.soglia / 100, l, 4)],
+        [T(l, 'Tasso medio rilevato per questo tipo di prestito', 'Average rate recorded for this type of loan'), pct(s.tegm / 100, l, 2)],
         [T(l, 'Margine sotto la soglia', 'Margin under the cap'), oltre ? '—' : pct((s.soglia - taeg) / 100, l, 2)],
         [T(l, 'Totale che restituisci', 'Total you repay'), eur(v.rata * v.mesi, l)],
       ],
-      details: T(l, 'Il TAEG è calcolato dai flussi: ciò che ricevi e ciò che paghi, mese per mese. Le spese di mediazione e le polizze imposte entrano nel conto. Se la soglia è superata, la clausola sugli interessi è nulla e restituisci solo il capitale. Gli interessi di mora si confrontano con una soglia propria.', 'The APR is worked out from the cash flows: what you receive and what you pay, month by month. Broker fees and compulsory insurance count. If the cap is exceeded, the interest clause is void and you repay only the capital. Late-payment interest is compared with its own threshold.'),
-      sources: T(l, 'Legge 108/1996, art. 2; codice civile, art. 1815; decreto MEF del trimestre.', 'Law 108/1996, art. 2; Civil Code, art. 1815; Treasury decree for the quarter.'),
+      go: [T(l, 'Vedi le soglie di ogni tipo di prestito →', 'See the cap for each type of loan →'), T(l, '/it/tassi-di-usura/', '/en/usury-rate-thresholds/')],
+      details: T(l, 'Il costo è calcolato dai flussi: ciò che ricevi e ciò che paghi, mese per mese. Commissioni, mediazione e polizze legate all’erogazione del prestito entrano nel conto; imposte e tasse no: se sono state trattenute dalla somma, il risultato qui è un po’ più alto del tasso che la legge confronta con la soglia. Conta la soglia in vigore quando il tasso è pattuito. Se gli interessi sono usurari, la clausola è nulla e restituisci solo il capitale. Gli interessi di mora si valutano a parte. Il risultato è un’indicazione, non un accertamento.', 'The cost is worked out from the cash flows: what you receive and what you pay, month by month. Fees, broker charges and insurance tied to the loan being paid out count; taxes do not: if they were withheld from the sum, the result here is slightly higher than the rate the law compares with the cap. The cap that matters is the one in force when the rate is agreed. If the interest is usurious, the clause is void and you repay only the capital. Late-payment interest is assessed separately. The result is an indication, not a finding.'),
+      sources: T(l, 'Legge 108/1996, art. 2; codice penale, art. 644; codice civile, art. 1815; DL 394/2000, art. 1; decreto MEF del trimestre.', 'Law 108/1996, art. 2; Criminal Code, art. 644; Civil Code, art. 1815; Decree-Law 394/2000, art. 1; Treasury decree for the quarter.'),
     };
   },
 });
