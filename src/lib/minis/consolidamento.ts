@@ -1,5 +1,5 @@
 import { rata, mensileDaTaeg, indennizzo } from '../engine';
-import { T, eur, type L } from './_kit';
+import { T, eur, EX, type L } from './_kit';
 import { taegIn, qOggi } from './_comuni';
 import { soglia } from '../engine';
 import type { MiniSpec } from '../mini-types';
@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: () => T(l, 'Esempio: un prestito auto e una carta revolving', 'Example: a car loan and a revolving card'),
   inputs: [...deb(l, 1, 280, 36, 9000), ...deb(l, 2, 150, 48, 5000), ...deb(l, 3, 0, 0, 0),
-    { id: 'durata', label: T(l, 'Durata del nuovo prestito (mesi)', 'Term of the new loan (months)'), def: 84, max: 120 }, taegIn(l, soglia('personale', qOggi).tegm, T(l, 'Lo trovi nel preventivo del nuovo prestito. Valore iniziale: tasso medio dei prestiti personali pubblicato per il trimestre', 'It is on the quote for the new loan. Starting value: average personal loan rate published for the quarter'))],
+    { id: 'durata', label: T(l, 'Durata del nuovo prestito (mesi)', 'Term of the new loan (months)'), def: EX.durata_consolidamento, max: 120 }, taegIn(l, soglia('personale', qOggi).tegm, T(l, 'Lo trovi nel preventivo del nuovo prestito. Valore iniziale: tasso medio dei prestiti personali pubblicato per il trimestre', 'It is on the quote for the new loan. Starting value: average personal loan rate published for the quarter'))],
   run: (v) => {
     const res = v.res1 + v.res2 + v.res3, prima = v.rata1 + v.rata2 + v.rata3;
     // Une dette saisie sans nombre de rate (carte revolving) compte au moins pour son residuo.

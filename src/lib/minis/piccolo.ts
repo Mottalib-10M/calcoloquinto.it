@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'netto', label: T(l, 'Stipendio o pensione netta mensile', 'Net monthly pay or pension'), def: EX.netto, unit: '€', max: 50000 },
     { id: 'mens', label: T(l, 'Mensilità richieste', 'Months’ pay requested'), def: 2, options: P.inps.mensilita.map((m) => ({ value: String(m), label: String(m) })) },
-    { id: 'durata', label: T(l, 'Durata', 'Term'), def: 24, options: P.inps.durate_piccolo.map((m) => ({ value: String(m), label: T(l, `${m} rate`, `${m} instalments`) })) },
+    { id: 'durata', label: T(l, 'Durata', 'Term'), def: EX.durata_piccolo, options: P.inps.durate_piccolo.map((m) => ({ value: String(m), label: T(l, `${m} rate`, `${m} instalments`) })) },
     { id: 'eta', label: T(l, 'La tua età oggi', 'Your age today'), def: EX.eta, max: 99 },
   ],
   run: (v) => {

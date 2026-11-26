@@ -1,6 +1,6 @@
 import { rinnovoInps, type DurataInps } from '../engine';
 import { BUILD_TODAY } from '../today';
-import { T, J, D, datum, type L } from './_kit';
+import { T, J, D, datum, EX, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 import { P } from '../engine/params';
 const I = P.inps, RP = I.rinnovo_pluriennale_anni as Record<string, number>, PICCOLO_MAX = Math.max(...I.durate_piccolo);
@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: (v) => T(l, `Esempio: prestito di ${v.durata} rate, prima rata il ${datum(D(v.prima), l)}`, `Example: ${v.durata}-instalment loan, first instalment on ${datum(D(v.prima), l)}`),
   inputs: [
-    { id: 'durata', label: T(l, 'Prestito in corso', 'Current loan'), def: 24, options: [...I.durate_piccolo, ...I.durate_pluriennale].map((m) => ({ value: String(m), label: m <= PICCOLO_MAX ? T(l, `Piccolo prestito, ${m} rate`, `Small loan, ${m} instalments`) : T(l, `Pluriennale, ${m} rate`, `Multi-year, ${m} instalments`) })) },
+    { id: 'durata', label: T(l, 'Prestito in corso', 'Current loan'), def: EX.durata_piccolo, options: [...I.durate_piccolo, ...I.durate_pluriennale].map((m) => ({ value: String(m), label: m <= PICCOLO_MAX ? T(l, `Piccolo prestito, ${m} rate`, `Small loan, ${m} instalments`) : T(l, `Pluriennale, ${m} rate`, `Multi-year, ${m} instalments`) })) },
     { id: 'prima', label: T(l, 'Prima rata trattenuta il', 'First instalment deducted on'), def: J(P.exemple.valeurs.prima_rata_inps), date: true, help: T(l, 'La data della prima trattenuta in busta paga o sulla pensione', 'The date of the first deduction from your pay or pension') },
   ],
   run: (v) => {

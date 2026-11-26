@@ -25,8 +25,8 @@ export default (l: L): MiniSpec => ({
       ],
       note: T(l, 'Con la durata lunga la rata è la stessa ma le rate sono il doppio: il costo cresce più del capitale.', 'On the long term the instalment is the same but there are twice as many: the cost grows faster than the amount.'),
       go: [T(l, 'Calcola la data del rinnovo →', 'Work out the renewal date →'), T(l, '/it/rinnovo-cessione-quinto/', '/en/renewing-an-assignment/')],
-      details: T(l, `Per i dipendenti delle amministrazioni dello Stato l’articolo 6 prevede durate di ${B / 12} o di ${G / 12} anni, salvi i casi degli articoli 13 e 23. Una nuova cessione è ammessa dopo ${R[String(B)]} anni dall’inizio di quella di ${B / 12} anni, dopo ${R[String(G)]} dall’inizio di quella di ${G / 12}. Il calcolo usa lo stesso TAEG sulle due durate.`, `For employees of state administrations article 6 provides for terms of ${B / 12} or ${G / 12} years, subject to the cases in articles 13 and 23. A new assignment is allowed ${R[String(B)]} years after the start of a ${B / 12}-year one, ${R[String(G)]} after the start of a ${G / 12}-year one. The tool uses the same APR on both terms.`),
-      sources: T(l, 'DPR 180/1950, artt. 5, 6, 39.', 'Presidential Decree 180/1950, arts 5, 6, 39.'),
+      details: T(l, `Per i dipendenti delle amministrazioni dello Stato la legge prevede durate di ${B / 12} o di ${G / 12} anni, salvo casi particolari. Una nuova cessione è ammessa dopo ${R[String(B)]} anni dall’inizio di quella di ${B / 12} anni, dopo ${R[String(G)]} dall’inizio di quella di ${G / 12}. Il calcolo usa lo stesso TAEG sulle due durate.`, `For employees of state administrations the law provides for terms of ${B / 12} or ${G / 12} years, with some special cases. A new assignment is allowed ${R[String(B)]} years after the start of a ${B / 12}-year one, ${R[String(G)]} after the start of a ${G / 12}-year one. The tool uses the same APR on both terms.`),
+      sources: T(l, 'DPR 180/1950, artt. 5, 6 (durate; casi particolari: artt. 13 e 23), 39.', 'Presidential Decree 180/1950, arts 5, 6 (terms; special cases: arts 13 and 23), 39.'),
     };
   },
 });

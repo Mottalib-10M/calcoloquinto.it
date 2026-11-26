@@ -316,6 +316,8 @@
    "eta": 52,
    "componenti": 3,
    "durata": 120,
+   "durata_piccolo": 24,
+   "durata_consolidamento": 84,
    "rata_cessione": 350,
    "inizio_cessione": "2022-03-01",
    "pensione": 1500,

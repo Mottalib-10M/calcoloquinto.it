@@ -14,7 +14,8 @@ const cache = new Map<string, Intl.NumberFormat>();
 function nf(opts: Intl.NumberFormatOptions, lang?: string): Intl.NumberFormat {
   const tag = localeDe(lang);
   const k = tag + JSON.stringify(opts);
-  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, opts));
+  // Site : « 9.952 € » comme « 21.728 € » (l'italien d'Intl ne groupe pas 4 chiffres par défaut) ; nombreBrut garde false.
+  if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(tag, { useGrouping: 'always', ...opts } as Intl.NumberFormatOptions));
   return cache.get(k)!;
 }
 export function formatMoney(value: number, decimals = 0, lang?: string): string {

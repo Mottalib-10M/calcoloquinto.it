@@ -1,0 +1,144 @@
+
+> calcoloquinto.it@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> calcoloquinto.it@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+22:40:08 [types] Generated 53ms
+22:40:08 [build] output: "static"
+22:40:08 [build] mode: "static"
+22:40:08 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it/dist/
+22:40:08 [build] Collecting build info...
+22:40:08 [build] ✓ Completed in 279ms.
+22:40:08 [build] Building static entrypoints...
+22:40:15 [vite] ✓ built in 6.28s
+22:40:17 [vite] ✓ built in 2.54s
+22:40:18 [build] Rearranging server assets...
+
+ generating static routes 
+22:40:18   ├─ /404.html (+16ms) 
+22:40:18   ├─ /embed/assignment-loan-calculator/index.html (+79ms) 
+22:40:18   ├─ /embed/calcolo-cessione-quinto/index.html (+122ms) 
+22:40:18   ├─ /en/about/index.html (+34ms) 
+22:40:18   ├─ /en/contact/index.html (+10ms) 
+22:40:18   ├─ /en/cookies/index.html (+9ms) 
+22:40:18   ├─ /en/editorial-policy/index.html (+7ms) 
+22:40:18   ├─ /en/legal-notice/index.html (+6ms) 
+22:40:18   ├─ /en/method/index.html (+10ms) 
+22:40:18   ├─ /en/privacy/index.html (+5ms) 
+22:40:18   ├─ /en/widget/index.html (+4ms) 
+22:40:18   ├─ /en/salary-assignment-garnishment/index.html (+123ms) 
+22:40:18   ├─ /en/pension-assignment/index.html (+36ms) 
+22:40:18   ├─ /en/public-employee-assignment/index.html (+50ms) 
+22:40:18   ├─ /en/inps-assignment-checks/index.html (+17ms) 
+22:40:18   ├─ /en/assignment-loan-simulator/index.html (+9ms) 
+22:40:18   ├─ /en/renewing-an-assignment/index.html (+9ms) 
+22:40:18   ├─ /en/payment-delegation/index.html (+7ms) 
+22:40:18   ├─ /en/debt-consolidation/index.html (+7ms) 
+22:40:18   ├─ /en/debt-discharge-no-assets/index.html (+8ms) 
+22:40:18   ├─ /en/over-indebtedness-procedures/index.html (+25ms) 
+22:40:18   ├─ /en/credit-bureau-records/index.html (+82ms) 
+22:40:18   ├─ /en/credit-record-removal/index.html (+35ms) 
+22:40:18   ├─ /en/loan-offer-usury-check/index.html (+21ms) 
+22:40:18   ├─ /en/usury-rate-thresholds/index.html (+10ms) 
+22:40:18   ├─ /en/protested-bill-removal/index.html (+7ms) 
+22:40:18   ├─ /en/inps-small-loan/index.html (+7ms) 
+22:40:18   ├─ /en/inps-multi-year-loan/index.html (+25ms) 
+22:40:18   ├─ /en/ex-inpdap-loan-renewal/index.html (+16ms) 
+22:40:18   ├─ /en/public-employee-loan-compare/index.html (+11ms) 
+22:40:18   ├─ /en/mortgage-portability/index.html (+37ms) 
+22:40:18   ├─ /en/mortgage-renegotiation/index.html (+9ms) 
+22:40:18   ├─ /en/index.html (+15ms) 
+22:40:18   ├─ /it/chi-siamo/index.html (+15ms) 
+22:40:18   ├─ /it/contatti/index.html (+8ms) 
+22:40:18   ├─ /it/cookie/index.html (+4ms) 
+22:40:18   ├─ /it/metodo/index.html (+4ms) 
+22:40:18   ├─ /it/note-legali/index.html (+38ms) 
+22:40:19   ├─ /it/politica-editoriale/index.html (+51ms) 
+22:40:19   ├─ /it/privacy/index.html (+4ms) 
+22:40:19   ├─ /it/widget/index.html (+4ms) 
+22:40:19   ├─ /it/cessione-quinto-stipendio/index.html (+6ms) 
+22:40:19   ├─ /it/cessione-quinto-pensionati/index.html (+6ms) 
+22:40:19   ├─ /it/cessione-quinto-dipendenti-pubblici/index.html (+5ms) 
+22:40:19   ├─ /it/cessione-quinto-inps/index.html (+5ms) 
+22:40:19   ├─ /it/simulazione-cessione-quinto/index.html (+5ms) 
+22:40:19   ├─ /it/rinnovo-cessione-quinto/index.html (+7ms) 
+22:40:19   ├─ /it/delega-di-pagamento/index.html (+5ms) 
+22:40:19   ├─ /it/consolidamento-debiti/index.html (+5ms) 
+22:40:19   ├─ /it/esdebitazione/index.html (+5ms) 
+22:40:19   ├─ /it/sovraindebitamento/index.html (+4ms) 
+22:40:19   ├─ /it/prestiti-segnalati-crif/index.html (+4ms) 
+22:40:19   ├─ /it/cancellazione-crif/index.html (+6ms) 
+22:40:19   ├─ /it/prestiti-cattivi-pagatori/index.html (+5ms) 
+22:40:19   ├─ /it/tassi-di-usura/index.html (+8ms) 
+22:40:19   ├─ /it/prestito-protestato/index.html (+6ms) 
+22:40:19   ├─ /it/piccolo-prestito-inps/index.html (+5ms) 
+22:40:19   ├─ /it/prestito-pluriennale-inps/index.html (+5ms) 
+22:40:19   ├─ /it/prestito-inpdap/index.html (+6ms) 
+22:40:19   ├─ /it/prestito-dipendenti-pubblici/index.html (+90ms) 
+22:40:19   ├─ /it/surroga-mutuo/index.html (+11ms) 
+22:40:19   ├─ /it/rinegoziazione-mutuo/index.html (+10ms) 
+22:40:19   ├─ /it/index.html (+10ms) 
+22:40:19   ├─ /index.html (+33ms) 
+22:40:19 ✓ Completed in 1.33s.
+
+22:40:19 [build] ✓ Completed in 10.48s.
+22:40:19 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:40:19 [build] 64 page(s) built in 10.82s
+22:40:19 [build] Complete!
+typo-nbsp: 4 espace(s) rendue(s) insécable(s) dans 2 page(s)
+check-snippets : 48 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it
+
+
+ Test Files  9 passed (9)
+      Tests  198 passed (198)
+   Start at  22:40:31
+   Duration  1.83s (transform 5.16s, setup 0ms, import 7.13s, tests 1.12s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 48 pages indexables, 0 à corriger
+
+. : 48 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 63 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 67 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 45 source(s) (45 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /en/inps-multi-year-loan/ : liste courte réglée d'avance (outil-pluriennale-durata) dans « pluriennale » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/inps-small-loan/ : liste courte réglée d'avance (outil-piccolo-durata) dans « piccolo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/inps-small-loan/ : liste courte réglée d'avance (outil-piccolo-mens) dans « piccolo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/public-employee-loan-compare/ : liste courte réglée d'avance (outil-confrontoInps-durata) dans « confrontoInps » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/renewing-an-assignment/ : liste courte réglée d'avance (outil-rinnovo-durata) dans « rinnovo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /it/piccolo-prestito-inps/ : liste courte réglée d'avance (outil-piccolo-durata) dans « piccolo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /it/piccolo-prestito-inps/ : liste courte réglée d'avance (outil-piccolo-mens) dans « piccolo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /it/prestito-dipendenti-pubblici/ : liste courte réglée d'avance (outil-confrontoInps-durata) dans « confrontoInps » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /it/prestito-pluriennale-inps/ : liste courte réglée d'avance (outil-pluriennale-durata) dans « pluriennale » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /it/rinnovo-cessione-quinto/ : liste courte réglée d'avance (outil-rinnovo-durata) dans « rinnovo » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 44 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 48 pages, 48 avec hreflang, 0 à corriger
+. : 24 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (65 pages, Clarity sur 0, GA4 sur 0, langues en, it)
+check-droits : 63 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : tramitecalc.com (build local) (54 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 328 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/44 page(s) où le terme-clé du titre manque {}
