@@ -118,7 +118,8 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             {out.verdict && enExemple
               ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
               : <p data-verdict={/\d/.test(String(out.head[1])) ? undefined : ''} className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>}
-            {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
+            {/* Site : l'alerte fait partie du verdict ; cachée avec lui tant que rien n'est saisi (sinon « supera la soglia » à côté de « Inserisci i tuoi dati »). */}
+            {out.alert && !(out.verdict && enExemple) && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             <Lignes rows={out.rows} />
             {out.note && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
             {out.details && (
