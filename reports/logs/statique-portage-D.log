@@ -1,0 +1,138 @@
+
+> calcoloquinto.it@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> calcoloquinto.it@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:22:17 [vite] Re-optimizing dependencies because lockfile has changed
+16:22:17 [types] Generated 302ms
+16:22:17 [build] output: "static"
+16:22:17 [build] mode: "static"
+16:22:17 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it/dist/
+16:22:17 [build] Collecting build info...
+16:22:17 [build] ✓ Completed in 481ms.
+16:22:17 [build] Building static entrypoints...
+16:22:20 [vite] ✓ built in 3.11s
+16:22:22 [vite] ✓ built in 1.43s
+16:22:22 [build] Rearranging server assets...
+
+ generating static routes 
+16:22:22   ├─ /404.html (+23ms) 
+16:22:22   ├─ /embed/assignment-loan-calculator/index.html (+33ms) 
+16:22:22   ├─ /embed/calcolo-cessione-quinto/index.html (+9ms) 
+16:22:22   ├─ /en/about/index.html (+10ms) 
+16:22:22   ├─ /en/contact/index.html (+9ms) 
+16:22:22   ├─ /en/cookies/index.html (+8ms) 
+16:22:22   ├─ /en/editorial-policy/index.html (+5ms) 
+16:22:22   ├─ /en/legal-notice/index.html (+6ms) 
+16:22:22   ├─ /en/method/index.html (+15ms) 
+16:22:22   ├─ /en/privacy/index.html (+9ms) 
+16:22:22   ├─ /en/widget/index.html (+9ms) 
+16:22:22   ├─ /en/salary-assignment-garnishment/index.html (+19ms) 
+16:22:22   ├─ /en/pension-assignment/index.html (+7ms) 
+16:22:22   ├─ /en/public-employee-assignment/index.html (+9ms) 
+16:22:22   ├─ /en/inps-assignment-checks/index.html (+8ms) 
+16:22:22   ├─ /en/assignment-loan-simulator/index.html (+8ms) 
+16:22:22   ├─ /en/renewing-an-assignment/index.html (+10ms) 
+16:22:22   ├─ /en/payment-delegation/index.html (+8ms) 
+16:22:22   ├─ /en/debt-consolidation/index.html (+7ms) 
+16:22:22   ├─ /en/debt-discharge-no-assets/index.html (+10ms) 
+16:22:22   ├─ /en/over-indebtedness-procedures/index.html (+5ms) 
+16:22:22   ├─ /en/credit-bureau-records/index.html (+6ms) 
+16:22:22   ├─ /en/credit-record-removal/index.html (+7ms) 
+16:22:22   ├─ /en/loan-offer-usury-check/index.html (+6ms) 
+16:22:22   ├─ /en/usury-rate-thresholds/index.html (+11ms) 
+16:22:22   ├─ /en/protested-bill-removal/index.html (+9ms) 
+16:22:22   ├─ /en/inps-small-loan/index.html (+8ms) 
+16:22:22   ├─ /en/inps-multi-year-loan/index.html (+7ms) 
+16:22:22   ├─ /en/ex-inpdap-loan-renewal/index.html (+6ms) 
+16:22:22   ├─ /en/public-employee-loan-compare/index.html (+6ms) 
+16:22:22   ├─ /en/mortgage-portability/index.html (+6ms) 
+16:22:22   ├─ /en/mortgage-renegotiation/index.html (+5ms) 
+16:22:22   ├─ /en/index.html (+13ms) 
+16:22:22   ├─ /it/chi-siamo/index.html (+6ms) 
+16:22:22   ├─ /it/contatti/index.html (+5ms) 
+16:22:22   ├─ /it/cookie/index.html (+4ms) 
+16:22:22   ├─ /it/metodo/index.html (+3ms) 
+16:22:22   ├─ /it/note-legali/index.html (+3ms) 
+16:22:22   ├─ /it/politica-editoriale/index.html (+3ms) 
+16:22:22   ├─ /it/privacy/index.html (+4ms) 
+16:22:22   ├─ /it/widget/index.html (+3ms) 
+16:22:22   ├─ /it/cessione-quinto-stipendio/index.html (+6ms) 
+16:22:22   ├─ /it/cessione-quinto-pensionati/index.html (+5ms) 
+16:22:22   ├─ /it/cessione-quinto-dipendenti-pubblici/index.html (+5ms) 
+16:22:22   ├─ /it/cessione-quinto-inps/index.html (+5ms) 
+16:22:22   ├─ /it/simulazione-cessione-quinto/index.html (+5ms) 
+16:22:22   ├─ /it/rinnovo-cessione-quinto/index.html (+7ms) 
+16:22:22   ├─ /it/delega-di-pagamento/index.html (+5ms) 
+16:22:22   ├─ /it/consolidamento-debiti/index.html (+5ms) 
+16:22:22   ├─ /it/esdebitazione/index.html (+5ms) 
+16:22:22   ├─ /it/sovraindebitamento/index.html (+4ms) 
+16:22:22   ├─ /it/prestiti-segnalati-crif/index.html (+8ms) 
+16:22:22   ├─ /it/cancellazione-crif/index.html (+6ms) 
+16:22:22   ├─ /it/prestiti-cattivi-pagatori/index.html (+5ms) 
+16:22:22   ├─ /it/tassi-di-usura/index.html (+6ms) 
+16:22:22   ├─ /it/prestito-protestato/index.html (+8ms) 
+16:22:22   ├─ /it/piccolo-prestito-inps/index.html (+7ms) 
+16:22:22   ├─ /it/prestito-pluriennale-inps/index.html (+5ms) 
+16:22:22   ├─ /it/prestito-inpdap/index.html (+5ms) 
+16:22:22   ├─ /it/prestito-dipendenti-pubblici/index.html (+5ms) 
+16:22:22   ├─ /it/surroga-mutuo/index.html (+5ms) 
+16:22:22   ├─ /it/rinegoziazione-mutuo/index.html (+5ms) 
+16:22:22   ├─ /it/index.html (+8ms) 
+16:22:22   ├─ /index.html (+7ms) 
+16:22:22 ✓ Completed in 560ms.
+
+16:22:22 [build] ✓ Completed in 5.28s.
+16:22:22 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:22:22 [build] 64 page(s) built in 5.80s
+16:22:22 [build] Complete!
+typo-nbsp: 57 espace(s) rendue(s) insécable(s) dans 16 page(s)
+check-snippets : 48 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it
+
+
+ Test Files  12 passed (12)
+      Tests  246 passed (246)
+   Start at  16:22:30
+   Duration  2.46s (transform 7.50s, setup 0ms, import 9.83s, tests 2.68s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 48 pages indexables, 0 à corriger
+
+. : 48 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 63 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 67 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 45 source(s) (45 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 44 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 48 pages, 48 avec hreflang, 0 à corriger
+. : 24 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (65 pages, Clarity sur 0, GA4 sur 0, langues en, it)
+check-droits : 63 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : vorlagenrechner.de (23 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/44 page(s) où le terme-clé du titre manque {}
+check-charte : 49 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 18 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour f1ad2ca (reports/logs/.statique-ok)

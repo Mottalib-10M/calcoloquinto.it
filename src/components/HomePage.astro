@@ -7,6 +7,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
 import { HOME } from '../content/accueil';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { route, type Locale } from '../i18n/routes';
 import { navCategories } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
@@ -18,7 +19,7 @@ const { lang } = Astro.props;
 const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
-const resume = x.resume(H).replace(/<[^>]+>/g, '');
+const resume = exempleEnLigne(x.resume(H), 'quinto', lang); // exemple de Marco étiqueté, caché à la 1re saisie (trame D4)
 const body = x.body(H);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
@@ -47,7 +48,7 @@ const passi = it
   <div id="calcolo" data-outil class="scroll-mt-24"><MiniSim client:load kind="quinto" lang={lang} idPrefix="home" /></div>
   </div>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-8" />
-  <p class="mt-3 text-sm text-navy-700">{it ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{it ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'} · <a href={route('method', lang)} class="underline">{it ? 'Metodo e fonti' : 'Method and sources'}</a></p>
+  <p class="mt-3 text-sm text-navy-700">{it ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{it ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'}{it ? ' I numeri che scrivi restano sul tuo telefono: non vengono inviati.' : ' The figures you type stay on your phone: they are not sent anywhere.'} · <a href={route('method', lang)} class="underline">{it ? 'Metodo e fonti' : 'Method and sources'}</a></p>
   <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" aria-label={it ? 'Temi' : 'Topics'} data-chrome>
     {cats.map((c) => (
       <div class="rounded-lg border-t-4 border-accent-500 bg-navy-50 p-4">

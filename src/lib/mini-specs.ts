@@ -12,8 +12,13 @@ export const MINIS: Record<string, Factory> = Object.fromEntries(
 );
 /** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
 export const KINDS = () => Object.keys(MINIS);
+/** Une spec par sujet et langue, toujours le même objet (trame 2026-11-27, défauts 34, 37). */
+const DEJA = new Map<string, MiniSpec>();
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
-  return f(lang === 'en' ? 'en' : 'it');
+  const l: Lang = lang === 'en' ? 'en' : 'it';
+  const k = `${kind}|${l}`;
+  if (!DEJA.has(k)) DEJA.set(k, f(l));
+  return DEJA.get(k)!;
 }

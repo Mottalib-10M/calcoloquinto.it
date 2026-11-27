@@ -1,7 +1,7 @@
 import { cedibilePensione, soglia, categoriaCessione, taegDaFlussi } from '../engine';
 import { P } from '../engine/params';
-import { T, eur, pct, EX, type L } from './_kit';
-import { qOggi, trimLabel, esclusioni, minimoHelp, ANNI_MAX } from './_comuni';
+import { T, eur, pct, pctS, EX, type L } from './_kit';
+import { qOggi, trimLabel, esclusioni, ANNI_MAX, eCedibilita, eEsposto } from './_comuni';
 import type { MiniSpec } from '../mini-types';
 const ok = (b: boolean, l: L) => (b ? T(l, 'superato', 'passed') : T(l, 'non superato', 'failed'));
 export default (l: L): MiniSpec => ({
@@ -13,23 +13,22 @@ export default (l: L): MiniSpec => ({
     { id: 'ricevuto', label: T(l, 'Somma che ricevi sul conto', 'Amount paid into your account'), def: 22000, unit: '€', max: 500000, help: T(l, 'Il netto erogato, dopo spese e commissioni', 'What you actually receive, after charges and fees') },
     { id: 'rata', label: T(l, 'Rata mensile del contratto', 'Monthly instalment in the contract'), def: 300, unit: '€', max: 50000 },
     { id: 'mesi', label: T(l, 'Numero di rate', 'Number of instalments'), def: P.quinto.durata_max_mesi, max: 240 },
-    { id: 'minimo', label: T(l, 'Trattamento minimo dell’anno', 'Minimum pension of the year'), def: 0, unit: '€', max: 5000, decimals: 2, avance: true, help: minimoHelp(l) },
   ],
   run: (v) => {
     const taeg = taegDaFlussi(v.ricevuto, v.rata, v.mesi), s = soglia(categoriaCessione(v.ricevuto), qOggi);
-    const c1 = v.rata <= cedibilePensione(v.netto, v.minimo) + 0.005, c2 = v.mesi <= P.quinto.durata_max_mesi, c3 = taeg <= s.soglia;
+    const c1 = v.rata <= cedibilePensione(v.netto) + 0.005, c2 = v.mesi <= P.quinto.durata_max_mesi, c3 = taeg <= s.soglia;
     const n = [c1, c2, c3].filter(Boolean).length;
     return {
-      head: [T(l, 'Controlli superati', 'Checks passed'), `${n} / 3`],
       verdict: true,
-      alert: n < 3 ? T(l, 'Almeno un controllo non è superato: l’INPS verifica queste condizioni prima di stabilire il piano di trattenute sulla pensione.', 'At least one check fails: INPS verifies these conditions before it sets up the deduction plan on the pension.') : undefined,
+      reponse: n === 3 ? T(l, 'Superati tutti e 3 i controlli', 'All 3 checks passed') : T(l, `${3 - n} controll${3 - n === 1 ? 'o' : 'i'} su 3 non superat${3 - n === 1 ? 'o' : 'i'}`, `${3 - n} of 3 checks failed`),
+      head: [T(l, 'Quanto ti costa il prestito (paghi in più di quanto ricevi)', 'What the loan costs you (paid on top of what you receive)'), eur(v.rata * v.mesi - v.ricevuto, l)],
       rows: [
-        [T(l, 'Rata entro il quinto cedibile', 'Instalment within the assignable fifth'), `${ok(c1, l)} (${eur(cedibilePensione(v.netto, v.minimo), l, 2)})`],
+        [T(l, 'Rata entro il quinto della pensione', 'Instalment within one fifth of the pension'), `${ok(c1, l)} (${eur(cedibilePensione(v.netto), l, 2)})`],
         [T(l, `Durata entro ${ANNI_MAX} anni`, `Length within ${ANNI_MAX} years`), ok(c2, l)],
-        [T(l, `TAEG calcolato entro la soglia antiusura (${trimLabel(qOggi, l)})`, `Computed APR within the usury cap (${trimLabel(qOggi, l)})`), `${ok(c3, l)} (${pct(taeg / 100, l, 2)} / ${pct(s.soglia / 100, l, 4)})`],
-        [T(l, 'Tutte le spese indicate nel contratto', 'Every charge stated in the contract'), T(l, 'da verificare tu sul contratto e sul modulo europeo con le condizioni del prestito (SECCI)', 'check it yourself on the contract and on the European form setting out the loan terms (SECCI)')],
+        [T(l, `TAEG entro la soglia di usura (${trimLabel(qOggi, l)})`, `APR within the usury cap (${trimLabel(qOggi, l)})`), `${ok(c3, l)} (${pct(taeg / 100, l, 2)} / ${pctS(s.soglia, l)})`],
       ],
-      note: T(l, 'Il calcolo non conosce due verifiche dell’INPS: i requisiti di legge della banca e, se la banca è convenzionata con l’INPS, il tasso convenzionale della tua fascia di età.', 'The tool cannot run two of the INPS checks: the lender’s legal requirements and, if the lender has signed the INPS agreement, the agreed rate for your age band.'),
+      ensuite: c3 ? eCedibilita(l) : eEsposto(l),
+      note: T(l, 'Il calcolo non conosce due verifiche dell’INPS: i requisiti di legge della banca e, se la banca è convenzionata con l’INPS, il tasso convenzionale della tua fascia di età. Le spese indicate nel contratto le controlli tu.', 'The tool cannot run two of the INPS checks: the lender’s legal requirements and, if the lender has signed the INPS agreement, the agreed rate for your age band. Check the charges stated in the contract yourself.'),
       go: c1
         ? [T(l, 'Vedi i tassi soglia di tutte le categorie →', 'See the usury caps for every category →'), T(l, '/it/tassi-di-usura/', '/en/usury-rate-thresholds/')]
         : [T(l, 'Ricalcola la rata massima sulla pensione →', 'Recalculate the maximum instalment on the pension →'), T(l, '/it/cessione-quinto-pensionati/', '/en/pension-assignment/')],

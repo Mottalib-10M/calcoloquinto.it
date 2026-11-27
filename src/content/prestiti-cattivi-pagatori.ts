@@ -18,7 +18,7 @@ export default defineGuide({
   related: ['tassi-di-usura', 'prestiti-segnalati-crif', 'cancellazione-crif', 'sovraindebitamento'],
   sources: ['l108_2', 'cp644', 'cc1815', 'dl394_1', 'mefCorrente', 'tub128b'],
   it: {
-    slug: 'prestiti-cattivi-pagatori', nav: 'Offerte ai segnalati', card: 'Hai un’offerta da segnalato? Ricava il vero TAEG e confrontalo con la soglia.',
+    slug: 'prestiti-cattivi-pagatori', nav: 'Controlla un’offerta', card: 'Hai un’offerta da segnalato? Ricava il vero TAEG e confrontalo con la soglia.',
     title: 'Prestiti cattivi pagatori 2026: l’offerta è usura?',
     description: 'Prestiti per cattivi pagatori: inserisci la somma che ricevi, la rata e il numero di rate, e verifica se il TAEG dell’offerta supera il tasso soglia di usura.',
     h1: 'Prestiti per cattivi pagatori: controlla l’offerta prima di firmare',
@@ -41,7 +41,7 @@ ${tab(H, true)}
 <p>Non firmare prima di aver fatto controllare il contratto. Il tasso si giudica sulla soglia in vigore quando è stato pattuito (${H.src('dl394_1')}) e contando commissioni e spese legate al prestito, ma non imposte e tasse (${H.src('cp644')}). Se hai già firmato e gli interessi sono usurari, ${H.src('cc1815')} rende nulla la clausola sugli interessi. I valori della soglia per ogni categoria sono in ${H.a('tassi-di-usura', 'tassi di usura')}. Se le rate che hai già sono troppe per il tuo reddito, valuta le procedure di ${H.a('sovraindebitamento', 'sovraindebitamento')} prima di un nuovo debito.</p>`,
   },
   en: {
-    slug: 'loan-offer-usury-check', nav: 'Loan offer check', card: 'Got an offer despite a bad record? Work out the real APR and compare it with the cap.',
+    slug: 'loan-offer-usury-check', nav: 'Check a loan offer', card: 'Got an offer despite a bad record? Work out the real APR and compare it with the cap.',
     title: 'Loan offer usury check 2026: is the offer above the cap?',
     description: 'Loan offer usury check for people with a bad credit record: enter the sum you actually receive, the payment and the term, and see if the APR exceeds the cap.',
     h1: 'Loan offer usury check: test an offer before you sign',

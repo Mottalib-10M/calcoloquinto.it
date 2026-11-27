@@ -19,3 +19,7 @@ export const J = jour;
 export const D = (v: number) => iso(v);
 /** Date lisible dans la langue (« 1. Dezember 2026 », « 1 December 2026 »), jour de semaine compris si `wt`. */
 export const datum = (isoD: string, l: L, wt = false) => new Intl.DateTimeFormat(l === 'en' ? 'en-GB' : 'it-IT', { ...(wt ? { weekday: 'long' } : {}), day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(isoD + 'T00:00:00Z'));
+/** Seuil d'usure à l'écran : 2 décimales, jusqu'à 4 seulement si le décret en a (« 19,10 % », « 21,7875 % » ; tour 01 : « 19,1000% »). */
+export const pctS = (s: number, l: L) => { const c = Math.round(s * 1e4); return pct(s / 100, l, c % 100 === 0 ? 2 : c % 10 === 0 ? 3 : 4); };
+/** Repli « Dettagli » : le barème (taux, tetti) en lignes, puis le texte d'explication (règle de l'éditeur du 27/11 : `rows` = l'argent). */
+export const dett = (l: L, righe: Array<[string, string]>, testo: string): Array<[string, string]> => [...righe, [T(l, 'Come funziona', 'How it works'), testo]];

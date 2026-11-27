@@ -4,7 +4,7 @@ import { taegIn, qOggi } from './_comuni';
 import { soglia } from '../engine';
 import type { MiniSpec } from '../mini-types';
 import { P } from '../engine/params';
-import { pct } from './_kit';
+import { pct, dett } from './_kit';
 const R = P.rimborso;
 const deb = (l: L, k: number, r: number, m: number, res: number) => [
   { id: `res${k}`, label: T(l, `Debito ${k}: residuo da pagare`, `Debt ${k}: amount still owed`), def: res, unit: '€', max: 500000, ...(k > 1 ? { avance: k > 2 } : {}) },
@@ -28,14 +28,16 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Differenza sul totale da pagare', 'Difference in the total to pay'), (totDopo > totPrima ? '+' : '−') + eur(Math.abs(totDopo - totPrima), l)],
       alert: totDopo > totPrima ? T(l, 'Unire le rate abbassa la rata ma fa pagare di più in tutto.', 'Merging lowers the monthly payment but costs more overall.') : undefined,
       rows: [
-        [T(l, 'Rate di oggi, al mese', 'Today’s payments, per month'), eur(prima, l, 2)],
         [T(l, 'Nuova rata unica', 'New single payment'), eur(r, l, 2)],
-        [T(l, 'Totale ancora da pagare oggi', 'Total still to pay today'), eur(totPrima, l)],
-        [T(l, 'Totale con il nuovo prestito', 'Total with the new loan'), eur(totDopo, l)],
+        [T(l, 'Rate di oggi, al mese', 'Today’s payments, per month'), eur(prima, l, 2)],
         [T(l, 'Indennizzi massimi di estinzione anticipata', 'Maximum early repayment charges'), eur(pen, l)],
       ],
+      ensuite: { texte: T(l, 'Prima di decidere, chiedi a ogni finanziatore il conteggio del debito residuo: fa fede quello, non questa stima.', 'Before deciding, ask each lender for the payoff statement of what you still owe: that figure counts, not this estimate.') },
       go: [T(l, 'Controlla il costo di un’offerta →', 'Check the cost of an offer →'), T(l, '/it/prestiti-cattivi-pagatori/', '/en/loan-offer-usury-check/')],
-      details: T(l, `Il nuovo prestito finanzia il residuo dei debiti e gli eventuali indennizzi di estinzione anticipata. Il calcolo usa il massimo di legge: ${pct(R.indennizzo_oltre_anno, l, 0)} dell’importo rimborsato se manca più di un anno, ${pct(R.indennizzo_entro_anno, l, 1)} se manca un anno o meno, e mai più degli interessi che restavano da pagare. Nulla è dovuto se estingui l’intero debito residuo e questo non supera ${eur(R.esente_fino, l)}, se il contratto è un’apertura di credito o se in quel periodo il tasso non è fisso. Chi estingue ha anche diritto a una riduzione del costo totale del credito proporzionata alla durata che resta, che qui non è calcolata. Per i contratti firmati prima valgono le regole in vigore alla firma: fa fede il conteggio della banca.`, `The new loan finances the debts still owed and any early repayment charges. The calculation uses the legal maximum: ${pct(R.indennizzo_oltre_anno, l, 0)} of the amount repaid if more than a year remains, ${pct(R.indennizzo_entro_anno, l, 1)} if a year or less, and never more than the interest still to be paid. Nothing is due if you repay the whole outstanding balance and it is ${eur(R.esente_fino, l)} or less, if the contract is an overdraft-type credit line, or if the rate is not fixed in that period. Repaying early also entitles you to a reduction in the total cost of credit in proportion to the remaining term, which is not worked out here. For contracts signed earlier, the rules in force at signing apply: the lender’s payoff statement is what counts.`),
+      details: dett(l, [
+        [T(l, 'Totale ancora da pagare oggi', 'Total still to pay today'), eur(totPrima, l)],
+        [T(l, 'Totale con il nuovo prestito', 'Total with the new loan'), eur(totDopo, l)],
+      ], T(l, `Il nuovo prestito finanzia il residuo dei debiti e gli eventuali indennizzi di estinzione anticipata. Il calcolo usa il massimo di legge: ${pct(R.indennizzo_oltre_anno, l, 0)} dell’importo rimborsato se manca più di un anno, ${pct(R.indennizzo_entro_anno, l, 1)} se manca un anno o meno, e mai più degli interessi che restavano da pagare. Nulla è dovuto se estingui l’intero debito residuo e questo non supera ${eur(R.esente_fino, l)}, se il contratto è un’apertura di credito o se in quel periodo il tasso non è fisso. Chi estingue ha anche diritto a una riduzione del costo totale del credito proporzionata alla durata che resta, che qui non è calcolata. Per i contratti firmati prima valgono le regole in vigore alla firma: fa fede il conteggio della banca.`, `The new loan finances the debts still owed and any early repayment charges. The calculation uses the legal maximum: ${pct(R.indennizzo_oltre_anno, l, 0)} of the amount repaid if more than a year remains, ${pct(R.indennizzo_entro_anno, l, 1)} if a year or less, and never more than the interest still to be paid. Nothing is due if you repay the whole outstanding balance and it is ${eur(R.esente_fino, l)} or less, if the contract is an overdraft-type credit line, or if the rate is not fixed in that period. Repaying early also entitles you to a reduction in the total cost of credit in proportion to the remaining term, which is not worked out here. For contracts signed earlier, the rules in force at signing apply: the lender’s payoff statement is what counts.`)),
       sources: T(l, 'Testo unico bancario, art. 125-sexies; legge 108/1996, art. 2.', 'Consolidated Banking Act, art. 125-sexies; Law 108/1996, art. 2.'),
     };
   },

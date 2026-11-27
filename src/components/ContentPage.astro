@@ -12,6 +12,7 @@ import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
 import { pageById } from '../lib/guides';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
@@ -24,7 +25,9 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
-const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+const r0 = x.resume(H);
+// Exemple chiffré (Marco) marqué <!--ex-->…<!--/ex--> : étiqueté « Esempio: » et caché à la 1re saisie dans l'outil (trame D4, exempleEnLigne).
+const resume = r0.includes('<!--ex-->') && page.mini ? exempleEnLigne(r0, page.mini, lang) : r0.replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
@@ -38,6 +41,9 @@ const cible = page.miniHref ?? 'home';
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
 const CTA_HOME = lang === 'it' ? 'Quanto posso ottenere con il quinto?' : 'How much can I borrow against my pay?';
 const miniCta = cible === 'home' ? CTA_HOME : undefined;
+// Pages sur les dettes et les signalements : aucun lien vers « quanto posso ottenere » (le site ne pousse aucun surendetté à emprunter ; tour 01).
+const sansPret = page.group === 'debiti' || page.group === 'crif';
+const NUMERI = lang === 'it' ? ' I numeri che scrivi restano sul tuo telefono: non vengono inviati.' : ' The figures you type stay on your phone: they are not sent anywhere.';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!page.mini}>
   <article>
@@ -46,14 +52,14 @@ const miniCta = cible === 'home' ? CTA_HOME : undefined;
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
     </header>
-    {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={route('home', lang)} cta={CTA_HOME} defaults={page.outil as Record<string, number> | undefined} /></div>}
-    {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} />}
+    {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={sansPret ? undefined : route('home', lang)} cta={CTA_HOME} defaults={page.outil as Record<string, number> | undefined} /></div>}
+    {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={sansPret ? undefined : miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} />}
     </div>
     {page.tool && page.mini ? (
       <>
         {x.sousOutil && <div class="prose prose-slate mb-4 max-w-none"><Fragment set:html={x.sousOutil(H)} /></div>}
         <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3 mt-6" />
-        <p class="mb-10 text-sm text-navy-700">{lang === 'it' ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'it' ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+        <p class="mb-10 text-sm text-navy-700">{lang === 'it' ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'it' ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'}{NUMERI} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     ) : (
       <>
@@ -61,9 +67,9 @@ const miniCta = cible === 'home' ? CTA_HOME : undefined;
             le champ d'un simulateur sur une page sans mini (lien d'outil seulement) ; le marqueur l'écarte du contrôle. */}
         {page.mini ? <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
           : <div data-simulateur-secondaire><Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" /></div>}
-        <p class="mb-8 text-sm text-navy-700">{lang === 'it' ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'it' ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+        <p class="mb-8 text-sm text-navy-700">{lang === 'it' ? 'Pubblicato da' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'it' ? ', indipendente: non è una banca né un mediatore, nessuna commissione.' : ', independent: not a bank or broker, no commission.'}{NUMERI} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}
   </article>
-  <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc not-prose"><MiniSim client:load kind={p} lang={lang} href={miniHref} cta={miniCta} idPrefix={`b${i}`} /></div>)}</Fragment>
+  <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc not-prose"><MiniSim client:load kind={p} lang={lang} href={sansPret ? undefined : miniHref} cta={miniCta} idPrefix={`b${i}`} /></div>)}</Fragment>
 </PageLayout>

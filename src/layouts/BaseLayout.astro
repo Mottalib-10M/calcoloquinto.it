@@ -5,7 +5,7 @@ import { libellesTrame } from '../lib/libelles-trame';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentStrings } from '../data/consent-strings';
-import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, BRAND_ACCENT, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
+import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, BRAND_ACCENT, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL, LEGAL } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import * as NAV from '../i18n/nav';
@@ -204,6 +204,8 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
           </div>
         </div>
       </details>
+      {/* Site : l'éditeur et les mentions légales restent visibles quand le pied est replié sur téléphone (tour 01, testeur 3). */}
+      <p data-editeur class="mx-auto max-w-6xl px-4 pb-6 text-center text-sm text-navy-700">{lang === 'it' ? 'Editore' : 'Publisher'}: <a href={route('about', lang)} class="underline hover:text-navy-900">{LEGAL.entityName}</a>, {LEGAL.city} ({lang === 'it' ? 'Francia' : 'France'}) · <a href={route('terms', lang)} class="underline hover:text-navy-900">{lang === 'it' ? 'Note legali' : 'Legal notice'}</a> · <a href={route('privacy', lang)} class="underline hover:text-navy-900">Privacy</a></p>
     </footer>
     <script is:inline>(() => { const d = document.querySelector('details[data-pied]'); if (!d) return; const m = matchMedia('(max-width: 767px)'); const f = () => { d.open = !m.matches; }; f(); m.addEventListener?.('change', f); })();</script>
     <script>

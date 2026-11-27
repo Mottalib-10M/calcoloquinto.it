@@ -10,7 +10,7 @@ const CORE: Record<Locale, Record<string, string>> = {
 const RUBRIQUES: Array<{ g: Group; it: [string, string]; en: [string, string] }> = [
   { g: 'quinto', it: ['Quinto', 'Stipendio, pensione, rinnovo, delega'], en: ['Assignment', 'Salary, pension, renewal, delegation'] },
   { g: 'inps', it: ['Prestiti INPS', 'Piccolo prestito, pluriennale, ex INPDAP'], en: ['INPS loans', 'Small loan, multi-year, ex INPDAP'] },
-  { g: 'crif', it: ['CRIF e usura', 'Segnalazioni, tassi soglia, offerte'], en: ['Credit, usury', 'Bureau records, usury caps, offers'] },
+  { g: 'crif', it: ['CRIF e usura', 'Controlla un’offerta, segnalazioni, tassi soglia'], en: ['Credit, usury', 'Check an offer, bureau records, usury caps'] },
   { g: 'debiti', it: ['Debiti', 'Consolidamento, esdebitazione, protesti'], en: ['Debts', 'Consolidation, discharge, protests'] },
   { g: 'mutuo', it: ['Mutuo', 'Surroga, rinegoziazione'], en: ['Mortgage', 'Portability, renegotiation'] },
 ];

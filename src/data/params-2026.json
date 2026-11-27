@@ -328,7 +328,12 @@
    "reddito_annuo": 24700,
    "mutuo_tasso_nuovo": 3.2,
    "mutuo_anni_nuovi": 25,
-   "prima_rata_inps": "2026-01-27"
+   "prima_rata_inps": "2026-01-27",
+   "pensione.netto": 1500,
+   "controlliInps.netto": 1500,
+   "piccolo.durata": 24,
+   "inpdap.durata": 24,
+   "consolidamento.durata": 84
   }
  },
  "quinto": {
