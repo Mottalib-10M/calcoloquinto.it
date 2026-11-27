@@ -82,3 +82,10 @@ Accueil + 6 pages par langue. Corrigé : interface italienne au « Lei » (« Sc
 - Normattiva ne sert le texte des actes à annexe (DPR 180, codes) que par `/atto/caricaArticolo` avec la session : un simple GET ne « lit » rien.
 - Le test « aucun nombre ≥ 100 » se contourne en écrivant les nombres en lettres (« quindicimila », « centoventi », `12 * 10`).
 - `libelles-trame.ts` (it) mêle « Lei » et « tu ».
+
+# Phase de test — tour 01 (repris le 2026-11-27 après coupure)
+- Fait avant la coupure : correctif C porté (ca98e2a), alerte cachée sans saisie (1ab8380), statique vert sur 1ab8380, passage navigateur + captures sorti à 0 (00:46, 120 images, 0 erreur JS). Rien refait : aucun changement de `src/` depuis, captures relues (cas 10 à 13 : haut de page, valeurs tapées, résultats attendus du PLAN-TEST).
+- Testeurs (opus, un par persona, son cas tapé) : Paola 8/7/8, Matteo 8/7/8, Giuseppe 7/7/7 → moyennes Clarté 7,7, Facilité 7,0, Utilité 7,7. Seuil atteint.
+- `check-test-naif.py` : 0 défaut, VALIDÉ ; version testée 1ab8380.
+- À corriger plus tard (non fait, consigne « un seul tour ») : « Margine sotto la soglia — » quand le TAEG dépasse le seuil ; « Trattamento minimo 0 € » affiché ; libellé « Capitale che questa rata ripaga » ; coût en euros absent ; verdicts « Inserisci i tuoi dati » malgré l'exemple rempli ; lien « Quanto posso ottenere con il quinto? » sur les pages dettes ; éditeur peu visible dans le pied de page.
+- Défaut de factory : avec 120 images, les testeurs perdent les premières captures de leur mémoire de travail (2 sur 3 le signalent). Le modèle de consigne place parcours.txt « dans le dossier » alors que captures.mjs l'écrit dans captures/.
