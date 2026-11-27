@@ -1,0 +1,137 @@
+
+> calcoloquinto.it@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> calcoloquinto.it@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:23:57 [types] Generated 20ms
+16:23:57 [build] output: "static"
+16:23:57 [build] mode: "static"
+16:23:57 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it/dist/
+16:23:57 [build] Collecting build info...
+16:23:57 [build] ✓ Completed in 37ms.
+16:23:57 [build] Building static entrypoints...
+16:23:59 [vite] ✓ built in 1.73s
+16:23:59 [vite] ✓ built in 746ms
+16:23:59 [build] Rearranging server assets...
+
+ generating static routes 
+16:23:59   ├─ /404.html (+14ms) 
+16:23:59   ├─ /embed/assignment-loan-calculator/index.html (+24ms) 
+16:23:59   ├─ /embed/calcolo-cessione-quinto/index.html (+9ms) 
+16:23:59   ├─ /en/about/index.html (+7ms) 
+16:23:59   ├─ /en/contact/index.html (+5ms) 
+16:23:59   ├─ /en/cookies/index.html (+4ms) 
+16:24:00   ├─ /en/editorial-policy/index.html (+6ms) 
+16:24:00   ├─ /en/legal-notice/index.html (+6ms) 
+16:24:00   ├─ /en/method/index.html (+11ms) 
+16:24:00   ├─ /en/privacy/index.html (+4ms) 
+16:24:00   ├─ /en/widget/index.html (+4ms) 
+16:24:00   ├─ /en/salary-assignment-garnishment/index.html (+15ms) 
+16:24:00   ├─ /en/pension-assignment/index.html (+7ms) 
+16:24:00   ├─ /en/public-employee-assignment/index.html (+7ms) 
+16:24:00   ├─ /en/inps-assignment-checks/index.html (+6ms) 
+16:24:00   ├─ /en/assignment-loan-simulator/index.html (+6ms) 
+16:24:00   ├─ /en/renewing-an-assignment/index.html (+9ms) 
+16:24:00   ├─ /en/payment-delegation/index.html (+7ms) 
+16:24:00   ├─ /en/debt-consolidation/index.html (+6ms) 
+16:24:00   ├─ /en/debt-discharge-no-assets/index.html (+6ms) 
+16:24:00   ├─ /en/over-indebtedness-procedures/index.html (+4ms) 
+16:24:00   ├─ /en/credit-bureau-records/index.html (+4ms) 
+16:24:00   ├─ /en/credit-record-removal/index.html (+6ms) 
+16:24:00   ├─ /en/loan-offer-usury-check/index.html (+7ms) 
+16:24:00   ├─ /en/usury-rate-thresholds/index.html (+6ms) 
+16:24:00   ├─ /en/protested-bill-removal/index.html (+6ms) 
+16:24:00   ├─ /en/inps-small-loan/index.html (+6ms) 
+16:24:00   ├─ /en/inps-multi-year-loan/index.html (+5ms) 
+16:24:00   ├─ /en/ex-inpdap-loan-renewal/index.html (+7ms) 
+16:24:00   ├─ /en/public-employee-loan-compare/index.html (+5ms) 
+16:24:00   ├─ /en/mortgage-portability/index.html (+4ms) 
+16:24:00   ├─ /en/mortgage-renegotiation/index.html (+4ms) 
+16:24:00   ├─ /en/index.html (+8ms) 
+16:24:00   ├─ /it/chi-siamo/index.html (+3ms) 
+16:24:00   ├─ /it/contatti/index.html (+3ms) 
+16:24:00   ├─ /it/cookie/index.html (+3ms) 
+16:24:00   ├─ /it/metodo/index.html (+3ms) 
+16:24:00   ├─ /it/note-legali/index.html (+3ms) 
+16:24:00   ├─ /it/politica-editoriale/index.html (+4ms) 
+16:24:00   ├─ /it/privacy/index.html (+6ms) 
+16:24:00   ├─ /it/widget/index.html (+5ms) 
+16:24:00   ├─ /it/cessione-quinto-stipendio/index.html (+5ms) 
+16:24:00   ├─ /it/cessione-quinto-pensionati/index.html (+5ms) 
+16:24:00   ├─ /it/cessione-quinto-dipendenti-pubblici/index.html (+5ms) 
+16:24:00   ├─ /it/cessione-quinto-inps/index.html (+6ms) 
+16:24:00   ├─ /it/simulazione-cessione-quinto/index.html (+5ms) 
+16:24:00   ├─ /it/rinnovo-cessione-quinto/index.html (+6ms) 
+16:24:00   ├─ /it/delega-di-pagamento/index.html (+4ms) 
+16:24:00   ├─ /it/consolidamento-debiti/index.html (+4ms) 
+16:24:00   ├─ /it/esdebitazione/index.html (+4ms) 
+16:24:00   ├─ /it/sovraindebitamento/index.html (+3ms) 
+16:24:00   ├─ /it/prestiti-segnalati-crif/index.html (+4ms) 
+16:24:00   ├─ /it/cancellazione-crif/index.html (+5ms) 
+16:24:00   ├─ /it/prestiti-cattivi-pagatori/index.html (+4ms) 
+16:24:00   ├─ /it/tassi-di-usura/index.html (+4ms) 
+16:24:00   ├─ /it/prestito-protestato/index.html (+4ms) 
+16:24:00   ├─ /it/piccolo-prestito-inps/index.html (+5ms) 
+16:24:00   ├─ /it/prestito-pluriennale-inps/index.html (+5ms) 
+16:24:00   ├─ /it/prestito-inpdap/index.html (+4ms) 
+16:24:00   ├─ /it/prestito-dipendenti-pubblici/index.html (+4ms) 
+16:24:00   ├─ /it/surroga-mutuo/index.html (+4ms) 
+16:24:00   ├─ /it/rinegoziazione-mutuo/index.html (+3ms) 
+16:24:00   ├─ /it/index.html (+5ms) 
+16:24:00   ├─ /index.html (+6ms) 
+16:24:00 ✓ Completed in 428ms.
+
+16:24:00 [build] ✓ Completed in 2.96s.
+16:24:00 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:24:00 [build] 64 page(s) built in 3.03s
+16:24:00 [build] Complete!
+typo-nbsp: 57 espace(s) rendue(s) insécable(s) dans 16 page(s)
+check-snippets : 48 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calcoloquinto.it
+
+
+ Test Files  12 passed (12)
+      Tests  246 passed (246)
+   Start at  16:24:05
+   Duration  1.12s (transform 3.10s, setup 0ms, import 4.32s, tests 1.44s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 48 pages indexables, 0 à corriger
+
+. : 48 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 63 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 67 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 45 source(s) (45 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 44 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 48 pages, 48 avec hreflang, 0 à corriger
+. : 24 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (65 pages, Clarity sur 0, GA4 sur 0, langues en, it)
+check-droits : 63 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : vorlagenrechner.de (23 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/44 page(s) où le terme-clé du titre manque {}
+check-charte : 49 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 18 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 8a91627 (reports/logs/.statique-ok)

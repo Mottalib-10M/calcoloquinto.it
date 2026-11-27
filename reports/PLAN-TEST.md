@@ -57,3 +57,11 @@ Pensione netta 1.400 € al mese. Un agente gli ha proposto una cessione del qui
 3. Montants de 4 chiffres sans point (« 9952 € ») à côté de « 21.728 € » : c'est la règle italienne d'Intl ; à juger sur capture.
 4. L'en-tête tient-il à 1 024 px ; le menu ☰ s'ouvre-t-il ; les tableaux larges (TAEG INPS par âge, seuils par trimestre) défilent-ils sur 390 px.
 5. Le lien sous le résultat (`data-lien-reponse`) est présent sur les 22 outils.
+
+## Mise à jour du 2026-11-27 (portage des correctifs D, D3, D4)
+- Commande : `bash reports/passage.sh tourNN` (un seul passage du verrou, `check-puis-captures.sh --sans-statique`, port `auto`, captures dans `reports/test-naif-2026-11-27-tourNN/captures`).
+- Boutons : `[data-boutons]:has(legend:has-text("…")) button[data-choix="<valeur>"]` (sovraindebitamento : 1 = Sì / Vita privata, 2 = No / Lavoro autonomo). Les listes de plus de 5 options (durées, type de prêt) restent des `<select>` (`choisir=#…=<valeur>`).
+- Ce qui change à l'écran : réponse en gros pour les outils à verdict (offre, contrôles INPS, procédure, CRIF, protêt) avec le seuil en ligne secondaire ; « Passo successivo » sous chaque résultat ; lignes du résultat = l'argent (au plus 3), barème dans « Dettagli » ; exemple de Marco étiqueté « Esempio: » dans le paragraphe sous l'outil, caché à la première saisie ; champ « Trattamento minimo » retiré ; plus de lien « Quanto posso ottenere » sur les pages dettes et CRIF ; éditeur visible sous le pied de page.
+- Attendu, cas 1 (accueil, 1650 €, 96 mois, 10,5 %) : « Quanto puoi ricevere (circa) » ~21.728 €, rata 330,00 €, costo ~9.952 €, totale 31.680 €.
+- Attendu, cas 2 (offre 5000 / 135 / 60) : réponse « 23,03 %: sopra la soglia di 3,93 punti », soglia 19,10 %, costo 3.100 €, totale 8.100 €, passo successivo = esposto Banca d'Italia.
+- Attendu, cas 3 (pension 1400) : « Pensione che ti resta » 1.120,00 €, rata 280,00 €, passo successivo = comunicazione di cedibilità ; sovraindebitamento → « Esdebitazione dell'incapiente » avec lien « Calcola la soglia ».
