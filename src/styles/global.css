@@ -89,6 +89,9 @@ form :is(.grid-cols-2, .grid-cols-\[1fr_auto\]):has(> :nth-child(2) [id$="-help"
 /* Sous 640 px, un champ par ligne (check-premier-ecran) : les grilles de formulaire
    en grid-cols-2 passent sur une colonne, même sans préfixe sm: dans le composant. */
 @media (max-width: 639.98px) { form .grid-cols-2 { grid-template-columns: minmax(0, 1fr); } }
+/* §17.2 : formulaire long à côté d'un résultat court (consolidamento) : le résultat suit la lecture
+   au lieu de laisser un grand vide ; seulement sur un écran assez haut pour le montrer en entier. */
+@media (min-width: 640px) and (min-height: 700px) { .rechner-mini [data-resultat-mini] { position: sticky; top: 5rem; align-self: start; } }
 
 /* §10.2 : la typographie porte le design. Titres en serif, corps en sans-serif ;
    tableaux de style journal (filet sous l'en-tete, pas de bordures verticales,

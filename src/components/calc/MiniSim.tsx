@@ -123,7 +123,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        <div aria-live="polite" data-resultat-mini className="rounded-lg bg-navy-50 p-4">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
