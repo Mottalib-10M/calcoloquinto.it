@@ -9,6 +9,9 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # 1er et 2 janvier : si le décret du 1er trimestre 2027 n'est pas saisi, les pages disent « ultimo decreto pubblicato » (date du build).
+  schedule:
+    - cron: '20 0 1,2 1 *'
 
 permissions:
   contents: read

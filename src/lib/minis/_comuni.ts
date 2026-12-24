@@ -1,11 +1,13 @@
 /** Champs partagés par plusieurs mini-simulateurs (fichier ignoré par le registre : préfixe « _ »). */
 import type { MiniInput } from '../mini-types';
 import { P } from '../engine/params';
-import { trimestreCorrente, soglia, categoriaCessione } from '../engine';
+import { trimestreCorrente, trimestreDi, soglia, categoriaCessione } from '../engine';
 import { BUILD_TODAY } from '../today';
 import { T, EX, pctS, eur, type L } from './_kit';
 export const qOggi = trimestreCorrente(BUILD_TODAY);
-export const trimLabel = (q: number, l: L) => { const t = P.usura.trimestri[q]; return T(l, `${q + 1}° trimestre ${t.id.slice(0, 4)}`, `Q${q + 1} ${t.id.slice(0, 4)}`); };
+/** Vrai quand aucun décret saisi ne couvre la date (trimestre suivant pas encore publié ou pas encore saisi). */
+export const inAttesa = (d: string) => trimestreDi(d) < 0;
+export const trimLabel = (q: number, l: L, d: string = BUILD_TODAY) => { const t = P.usura.trimestri[q]; const att = inAttesa(d) && q === P.usura.trimestri.length - 1 ? T(l, ', ultimo decreto pubblicato', ', latest decree published') : ''; return T(l, `${t.id.slice(-1)}° trimestre ${t.id.slice(0, 4)}${att}`, `Q${t.id.slice(-1)} ${t.id.slice(0, 4)}${att}`); };
 /** Durée maximale de la cessione en années (DPR 180/1950 art. 1, 5, 52). */
 export const ANNI_MAX = P.quinto.durata_max_mesi / 12;
 export const netto = (l: L, label?: string): MiniInput => ({ id: 'netto', label: label ?? T(l, 'Stipendio netto mensile (in busta paga)', 'Net monthly pay (on the payslip)'), def: EX.netto, unit: '€', max: 50000, help: T(l, 'Il netto mensile della busta paga, senza tredicesima', 'The monthly net amount on your payslip, without the 13th month') });
